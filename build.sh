@@ -47,6 +47,27 @@ Terminal=false
 Categories=System;
 EOF
 done
+# Keep cursor size consistent across X11 and GTK, including on 4K displays.
+# Preserve unrelated Xresources and shell profile settings.
+echo "==> Configure cursor appearance"
+cursor_resources=$(mktemp)
+if [[ -f "$HOME/.Xresources" ]]; then
+ sed -E '/^[[:space:]]*Xcursor\.(theme|size)[[:space:]]*:/d' "$HOME/.Xresources" > "$cursor_resources"
+fi
+printf 'Xcursor.theme: Adwaita\nXcursor.size: 24\n' >> "$cursor_resources"
+if ! cmp -s "$cursor_resources" "$HOME/.Xresources"; then
+ if [[ -e "$HOME/.Xresources" ]]; then cp -a -- "$HOME/.Xresources" "$backup/.Xresources"; fi
+ install -m 644 "$cursor_resources" "$HOME/.Xresources"
+fi
+rm -f "$cursor_resources"
+
+# LightDM/session fallback for applications reading the inherited environment.
+if ! grep -qx 'export XCURSOR_THEME=Adwaita' "$HOME/.profile" 2>/dev/null ||
+ ! grep -qx 'export XCURSOR_SIZE=24' "$HOME/.profile" 2>/dev/null; then
+ if [[ -e "$HOME/.profile" ]]; then cp -a -- "$HOME/.profile" "$backup/.profile"; fi
+ printf '\n# BSPWM cursor defaults\nexport XCURSOR_THEME=Adwaita\nexport XCURSOR_SIZE=24\n' >> "$HOME/.profile"
+fi
+
 rmdir "$backup" 2>/dev/null || echo "Previous desktop configs: $backup"
 
 echo "==> Set application defaults"
