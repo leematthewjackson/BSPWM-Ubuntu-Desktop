@@ -66,7 +66,8 @@ Alacritty is the default terminal, selected after testing faster launches. Kitty
 
 APT: VLC, Flameshot, CopyQ, Thunar, Alacritty, GNOME Text Editor and Calculator.
 Mozilla APT: native Firefox (default browser and PDF viewer), installed using the [official Ubuntu instructions](https://support.mozilla.org/kb/install-firefox-linux), with signing-key verification and APT pinning to avoid Snap.
-Flathub: Gwenview (images), Nextcloud and Emote.
+Flathub: Gwenview (images) and Emote.
+Nextcloud Desktop is installed natively from Ubuntu APT (`nextcloud-desktop`).
 
 Nextcloud starts in the tray at login; sign in manually. CopyQ starts automatically; review its history limits and password/sensitive clipboard handling before use. Super+E opens Emote, Print opens Flameshot, Super+Ctrl+V opens CopyQ. Ctrl+Alt+T and Ctrl+Alt+L are additional Mint-style shortcuts.
 

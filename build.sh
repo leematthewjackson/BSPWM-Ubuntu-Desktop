@@ -11,7 +11,7 @@ sudo apt install -y xorg bspwm sxhkd polybar rofi picom lightdm lightdm-gtk-gree
  azote feh python3-xlib dunst thunar thunar-archive-plugin thunar-volman tumbler xarchiver \
  alacritty flameshot arandr autorandr redshift xfce4-power-manager light-locker \
  mate-polkit dex copyq lxappearance gnome-text-editor x11-xserver-utils xclip gnome-calculator playerctl \
- blueman pavucontrol seahorse system-config-printer network-manager-gnome vlc
+ blueman pavucontrol seahorse system-config-printer network-manager-gnome vlc nextcloud-desktop
 
 echo "==> Install native Firefox from Mozilla"
 # Official Ubuntu Resolute instructions: https://support.mozilla.org/kb/install-firefox-linux
@@ -46,7 +46,7 @@ sudo apt update
 sudo apt install -y firefox
 
 echo "==> Install personal applications"
-sudo flatpak install --system -y flathub org.kde.gwenview com.nextcloud.desktopclient.nextcloud com.tomjwatson.Emote
+sudo flatpak install --system -y flathub org.kde.gwenview com.tomjwatson.Emote
 
 echo "==> Install desktop configuration"
 # Fresh install: copy the desktop configuration and tools, no OS preferences.
