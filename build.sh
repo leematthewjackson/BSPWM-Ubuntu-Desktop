@@ -13,15 +13,40 @@ sudo apt install -y xorg bspwm sxhkd polybar rofi picom lightdm lightdm-gtk-gree
  mate-polkit dex copyq lxappearance gnome-text-editor x11-xserver-utils xclip gnome-calculator playerctl \
  blueman pavucontrol seahorse system-config-printer network-manager-gnome vlc
 
-echo "==> Install personal applications"
-sudo flatpak install --system -y flathub org.mozilla.firefox org.kde.gwenview com.nextcloud.desktopclient.nextcloud com.tomjwatson.Emote
+echo "==> Install native Firefox from Mozilla"
+# Official Ubuntu Resolute instructions: https://support.mozilla.org/kb/install-firefox-linux
+# Verify the downloaded key before trusting it.
+mozilla_key=$(mktemp)
+wget -q https://packages.mozilla.org/apt/repo-signing-key.gpg -O "$mozilla_key"
+if ! gpg --batch --show-keys --with-colons "$mozilla_key" | awk -F: '$1=="pub"{n++; primary=1; next} $1=="fpr" && primary{if($10=="35BAA0B33E9EB396F59CA838C0BA5CE6DC6315A3") ok++; primary=0} END{exit !(n==1 && ok==1)}'; then
+ rm -f "$mozilla_key"
+ echo "Mozilla signing key fingerprint verification failed." >&2
+ exit 1
+fi
+sudo install -d -m 0755 /etc/apt/keyrings
+sudo install -m 644 "$mozilla_key" /etc/apt/keyrings/packages.mozilla.org.asc
+rm -f "$mozilla_key"
+sudo tee /etc/apt/sources.list.d/mozilla.sources >/dev/null <<'EOF'
+Types: deb
+URIs: https://packages.mozilla.org/apt
+Suites: mozilla
+Components: main
+Signed-By: /etc/apt/keyrings/packages.mozilla.org.asc
+EOF
+sudo tee /etc/apt/preferences.d/mozilla >/dev/null <<'EOF'
+Package: firefox*
+Pin: origin packages.mozilla.org
+Pin-Priority: 1000
 
-# Allow Thunar file drag-and-drop into sandboxed Firefox from selected folders.
-# Read-only access, per user; do not grant access to the entire home directory.
-flatpak override --user \
- --filesystem='~/Documents:ro' --filesystem='~/Nextcloud:ro' \
- --filesystem='~/Desktop:ro' --filesystem='~/Work:ro' \
- org.mozilla.firefox
+Package: firefox
+Pin: release o=Ubuntu
+Pin-Priority: -1
+EOF
+sudo apt update
+sudo apt install -y firefox
+
+echo "==> Install personal applications"
+sudo flatpak install --system -y flathub org.kde.gwenview com.nextcloud.desktopclient.nextcloud com.tomjwatson.Emote
 
 echo "==> Install desktop configuration"
 # Fresh install: copy the desktop configuration and tools, no OS preferences.
@@ -83,7 +108,8 @@ sudo update-alternatives --set x-terminal-emulator /usr/bin/alacritty
 # Run as the desktop user; xdg-mime writes per-user defaults.
 xdg-mime default thunar.desktop inode/directory
 xdg-mime default org.gnome.TextEditor.desktop text/plain
-xdg-mime default org.mozilla.firefox.desktop text/html application/xhtml+xml x-scheme-handler/http x-scheme-handler/https application/pdf
+xdg-mime default firefox.desktop text/html application/xhtml+xml x-scheme-handler/http x-scheme-handler/https application/pdf
+xdg-settings set default-web-browser firefox.desktop
 xdg-mime default org.kde.gwenview.desktop image/jpeg image/png image/gif image/webp image/bmp image/tiff
 xdg-mime default vlc.desktop video/mp4 video/mpeg video/webm video/x-matroska video/quicktime audio/mpeg audio/ogg audio/wav audio/flac audio/aac
 xdg-mime default xarchiver.desktop application/zip application/gzip application/x-tar application/x-xz application/x-bzip2 application/x-7z-compressed application/vnd.rar application/x-rar

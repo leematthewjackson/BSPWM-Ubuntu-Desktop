@@ -1,6 +1,6 @@
 # BSPWM Ubuntu Desktop
 
-Personal keyboard-first X11 desktop on Ubuntu Server 26.04 LTS. No Dux, Omarchy, Hyprland, Snap or AI runtime. The main installer uses only Ubuntu repositories and Flathub. Third-party vendor repositories and installers are separate, optional extras.
+Personal keyboard-first X11 desktop on Ubuntu Server 26.04 LTS. No Dux, Omarchy, Hyprland, Snap or AI runtime. The main installer uses Ubuntu repositories, Mozilla’s official Firefox APT repository and Flathub. Other vendor repositories and installers are separate, optional extras.
 
 **Status: two-stage installation successfully tested on a ThinkPad P53 (27 November 2026). Desktop login, core autostart, NVIDIA, Ethernet and audio detection confirmed. Brightness group membership, Polybar spacing and Rofi theme verified manually. Border styling, GLX rounded corners and searchable Rofi power launchers verified manually. Other hardware and peripheral functions still need acceptance testing.**
 
@@ -35,7 +35,7 @@ There are only two installation scripts. Both run directly in the terminal with 
 - bspwm longest-side tiling, sxhkd, Polybar, Rofi, Picom, Thunar and independent utilities.
 - Existing Ubuntu keyboard, language and regional preferences are untouched; light application defaults and independent dark desktop utilities, one bar per monitor. Ten numbered workspaces are distributed across connected monitors at first login. A single primary system tray; hotplug and mixed DPI need hardware testing.
 - Existing desktop configuration files are backed up under ~/.config/bspwm-desktop-backup.*. Scripts run directly in the terminal without output redirection.
-- Prefer native commands and ordinary configuration over custom runtime helpers. No automatic AI, third-party APT repositories or vendor installers in the main installation.
+- Prefer native commands and ordinary configuration over custom runtime helpers. No automatic AI or vendor installers in the main installation. Mozilla’s official Firefox repository is the sole additional APT repository.
 - Preserve familiar keyboard shortcuts where native bspwm supports them. Do not add compatibility hacks solely to emulate Omarchy.
 
 The underlying package selection and networking approach are adapted from [Dux Desktop on Ubuntu LTS](https://github.com/leematthewjackson/Dux-Desktop-on-Ubuntu-LTS), without installing Dux.
@@ -65,9 +65,9 @@ Launch Azote from Rofi to browse images and set wallpapers graphically. Azote us
 Alacritty is the default terminal, selected after testing faster launches. Kitty may remain installed as an optional backup on existing machines; fresh builds do not explicitly install it. Thunar starts in daemon mode via XDG autostart to keep the file manager ready between launches.
 
 APT: VLC, Flameshot, CopyQ, Thunar, Alacritty, GNOME Text Editor and Calculator.
-Flathub: Firefox (default browser and PDF viewer), Gwenview (images), Nextcloud and Emote.
+Mozilla APT: native Firefox (default browser and PDF viewer), installed using the [official Ubuntu instructions](https://support.mozilla.org/kb/install-firefox-linux), with signing-key verification and APT pinning to avoid Snap.
+Flathub: Gwenview (images), Nextcloud and Emote.
 
-Firefox receives per-user read-only Flatpak filesystem overrides for `~/Documents`, `~/Nextcloud`, `~/Desktop` and `~/Work` so files can be dragged from Thunar into browser uploads. These permissions allow Firefox to read those folders without granting write access through the overrides; the rest of the sandbox is unchanged. Inspect them with `flatpak override --user --show org.mozilla.firefox`. Changes to overrides take effect after restarting Firefox. To revoke a folder, use `flatpak override --user --nofilesystem='~/Work' org.mozilla.firefox` (substitute the desired folder).
 Nextcloud starts in the tray at login; sign in manually. CopyQ starts automatically; review its history limits and password/sensitive clipboard handling before use. Super+E opens Emote, Print opens Flameshot, Super+Ctrl+V opens CopyQ. Ctrl+Alt+T and Ctrl+Alt+L are additional Mint-style shortcuts.
 
 Optional: see [extras/README.md](extras/README.md) for independent ArtCraft, Brave, Sublime Text and Claude Code installers. Desktop+ is not included. The main installer never calls any extra.

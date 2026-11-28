@@ -13,7 +13,7 @@ super + e
 super + shift + {Return,b}
     xdg-open https://www.google.com
 super + shift + alt + b
-    flatpak run org.mozilla.firefox --private-window
+    firefox --private-window
 super + shift + f
     thunar
 super + shift + n

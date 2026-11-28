@@ -2,7 +2,7 @@
 
 Keep this a configuration project, not a distribution. The goal is a reliable complete everyday desktop, not an Omarchy clone.
 
-- Main installer: Ubuntu repositories and Flathub only. No additional vendor repositories, key-verification prompts or downloaded vendor installers in the default installation.
+- Main installer: Ubuntu repositories, Mozilla’s official Firefox APT repository (explicitly approved by the owner), and Flathub only. Verify Mozilla’s signing key before trusting it. No other vendor repositories or downloaded vendor installers in the default installation.
 - Optional applications that require vendor repositories, signing keys or bootstrap installers belong in extras/ and must never be called by install.sh. ArtCraft, Brave, Sublime Text and Claude Code are opt-in. Desktop+ is excluded.
 - Prefer native bspwm commands and configuration of standard utilities over custom runtime wrappers. Do not introduce compatibility hacks solely to emulate another desktop. Preserve familiar shortcuts where practical and document differences.
 - No Dux, Hyprland, Omarchy, custom shell, mandatory AI, passwordless sudo or weakened PAM/Polkit. Keep exactly two readable installation scripts: base.sh, reboot, build.sh, reboot. No orchestrator or extra installation stages.
