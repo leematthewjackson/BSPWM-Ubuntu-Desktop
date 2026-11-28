@@ -1,10 +1,13 @@
 [global]
+corner_radius = 20
 font = DejaVu Sans 10
 width = 320
 origin = top-right
 offset = 12x40
 frame_width = 2
 frame_color = "#89b4fa"
+padding = 14
+horizontal_padding = 18
 [urgency_normal]
 background = "#1e1e2e"
 foreground = "#cdd6f4"

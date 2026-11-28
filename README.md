@@ -56,6 +56,10 @@ Regular applications default to light GTK appearance. The session does not force
 
 Adwaita cursors default to 24px across native X11 and GTK applications, avoiding oversized cursors on 4K screens. build.sh preserves unrelated ~/.Xresources and ~/.profile settings and backs up changed files with the other desktop configuration. bspwm loads Xresources and exports the cursor environment before launching session applications. GTK has matching cursor settings. The GNOME cursor-size setting normally defaults to 24px; if previously changed, use `gsettings set org.gnome.desktop.interface cursor-size 24` to align portal-aware applications. Log out and back in after changing cursor settings. To customise the size, update Xresources, bspwmrc, GTK settings, profile exports and the GNOME cursor-size preference consistently.
 
+## Notifications
+
+Dunst draws its own 20px rounded notification corners, with 14px vertical and 18px horizontal padding. Picom excludes notification windows from compositor rounding so the border follows the curve. The font remains DejaVu Sans 10. On a 4K display with oversized Xft text, a locally tested option is `Xft.dpi: 115` in `~/.Xresources` (loaded by bspwm at login). This affects application scaling globally, not just Dunst, so it is not imposed by the installer; HD and mixed-display behaviour has not yet been validated.
+
 ## Wallpaper
 
 Launch Azote from Rofi to browse images and set wallpapers graphically. Azote uses Feh on X11; bspwm restores the saved ~/.fehbg at login. Until an image is chosen, the background is dark. Both packages come from Ubuntu Universe.
