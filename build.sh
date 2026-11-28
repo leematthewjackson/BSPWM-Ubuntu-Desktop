@@ -11,7 +11,7 @@ sudo apt install -y xorg bspwm sxhkd polybar rofi picom lightdm lightdm-gtk-gree
  azote feh python3-xlib dunst thunar thunar-archive-plugin thunar-volman tumbler xarchiver \
  alacritty flameshot arandr autorandr redshift xfce4-power-manager light-locker \
  mate-polkit dex copyq lxappearance gnome-text-editor x11-xserver-utils xclip gnome-calculator playerctl \
- blueman pavucontrol seahorse system-config-printer network-manager-gnome vlc nextcloud-desktop
+ blueman pavucontrol seahorse system-config-printer network-manager-gnome vlc nextcloud-desktop gthumb
 
 echo "==> Install native Firefox from Mozilla"
 # Official Ubuntu Resolute instructions: https://support.mozilla.org/kb/install-firefox-linux
@@ -46,7 +46,7 @@ sudo apt update
 sudo apt install -y firefox
 
 echo "==> Install personal applications"
-sudo flatpak install --system -y flathub org.kde.gwenview com.tomjwatson.Emote
+sudo flatpak install --system -y flathub com.tomjwatson.Emote
 
 echo "==> Install desktop configuration"
 # Fresh install: copy the desktop configuration and tools, no OS preferences.
@@ -110,7 +110,7 @@ xdg-mime default thunar.desktop inode/directory
 xdg-mime default org.gnome.TextEditor.desktop text/plain
 xdg-mime default firefox.desktop text/html application/xhtml+xml x-scheme-handler/http x-scheme-handler/https application/pdf
 xdg-settings set default-web-browser firefox.desktop
-xdg-mime default org.kde.gwenview.desktop image/jpeg image/png image/gif image/webp image/bmp image/tiff
+xdg-mime default org.gnome.gThumb.desktop image/jpeg image/png image/gif image/webp image/bmp image/tiff
 xdg-mime default vlc.desktop video/mp4 video/mpeg video/webm video/x-matroska video/quicktime audio/mpeg audio/ogg audio/wav audio/flac audio/aac
 xdg-mime default xarchiver.desktop application/zip application/gzip application/x-tar application/x-xz application/x-bzip2 application/x-7z-compressed application/vnd.rar application/x-rar
 

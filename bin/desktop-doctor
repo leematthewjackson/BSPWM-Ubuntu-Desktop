@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Read-only checks; no repair or secret retrieval.
-for cmd in nextcloud firefox alacritty bspc sxhkd polybar rofi picom nmcli wpctl flatpak secret-tool lpstat flameshot copyq vlc azote feh; do
+for cmd in gthumb nextcloud firefox alacritty bspc sxhkd polybar rofi picom nmcli wpctl flatpak secret-tool lpstat flameshot copyq vlc azote feh; do
  command -v "$cmd" >/dev/null && echo "OK command $cmd" || echo "MISSING $cmd"
 done
 for unit in lightdm NetworkManager cups bluetooth; do systemctl is-active "$unit" | xargs echo "$unit:"; done
@@ -14,7 +14,7 @@ lpstat -e
 echo "Manual tests required: authentication, keyring unlock, screen lock, screen sharing, sleep, printing and monitors."
 
 
-for app in org.kde.gwenview com.tomjwatson.Emote; do
+for app in com.tomjwatson.Emote; do
  if flatpak info --system "$app" >/dev/null 2>&1; then echo "OK Flatpak $app"; else echo "MISSING Flatpak $app"; fi
 done
 for type in inode/directory text/plain text/html application/pdf image/png video/mp4 application/zip; do
