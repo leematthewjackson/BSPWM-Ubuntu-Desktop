@@ -16,6 +16,13 @@ sudo apt install -y xorg bspwm sxhkd polybar rofi picom lightdm lightdm-gtk-gree
 echo "==> Install personal applications"
 sudo flatpak install --system -y flathub org.mozilla.firefox org.kde.gwenview com.nextcloud.desktopclient.nextcloud com.tomjwatson.Emote
 
+# Allow Thunar file drag-and-drop into sandboxed Firefox from selected folders.
+# Read-only access, per user; do not grant access to the entire home directory.
+flatpak override --user \
+ --filesystem='~/Documents:ro' --filesystem='~/Nextcloud:ro' \
+ --filesystem='~/Desktop:ro' --filesystem='~/Work:ro' \
+ org.mozilla.firefox
+
 echo "==> Install desktop configuration"
 # Fresh install: copy the desktop configuration and tools, no OS preferences.
 mkdir -p "$HOME/.config" "$HOME/.local/bin"

@@ -66,6 +66,8 @@ Alacritty is the default terminal, selected after testing faster launches. Kitty
 
 APT: VLC, Flameshot, CopyQ, Thunar, Alacritty, GNOME Text Editor and Calculator.
 Flathub: Firefox (default browser and PDF viewer), Gwenview (images), Nextcloud and Emote.
+
+Firefox receives per-user read-only Flatpak filesystem overrides for `~/Documents`, `~/Nextcloud`, `~/Desktop` and `~/Work` so files can be dragged from Thunar into browser uploads. These permissions allow Firefox to read those folders without granting write access through the overrides; the rest of the sandbox is unchanged. Inspect them with `flatpak override --user --show org.mozilla.firefox`. Changes to overrides take effect after restarting Firefox. To revoke a folder, use `flatpak override --user --nofilesystem='~/Work' org.mozilla.firefox` (substitute the desired folder).
 Nextcloud starts in the tray at login; sign in manually. CopyQ starts automatically; review its history limits and password/sensitive clipboard handling before use. Super+E opens Emote, Print opens Flameshot, Super+Ctrl+V opens CopyQ. Ctrl+Alt+T and Ctrl+Alt+L are additional Mint-style shortcuts.
 
 Optional: see [extras/README.md](extras/README.md) for independent ArtCraft, Brave, Sublime Text and Claude Code installers. Desktop+ is not included. The main installer never calls any extra.
