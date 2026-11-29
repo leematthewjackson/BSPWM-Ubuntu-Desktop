@@ -1,6 +1,6 @@
 # BSPWM Ubuntu Desktop
 
-Personal keyboard-first X11 desktop on Ubuntu Server 26.04 LTS. No Dux, Omarchy, Hyprland, Snap or AI runtime. The main installer uses Ubuntu repositories, Mozilla’s official Firefox APT repository, Brave’s official APT repository and Flathub. Other vendor repositories and installers are separate, optional extras.
+Personal keyboard-first X11 desktop on Ubuntu Server 26.04 LTS. No Dux, Omarchy, Hyprland, Snap or AI runtime. The main installer uses Ubuntu repositories, Mozilla’s official Firefox APT repository, Brave’s and Sublime Text’s official APT repositories and Flathub. Other vendor repositories and installers are separate, optional extras.
 
 **Status: two-stage installation successfully tested on a ThinkPad P53 (27 November 2026). Desktop login, core autostart, NVIDIA, Ethernet and audio detection confirmed. Brightness group membership, Polybar spacing and Rofi theme verified manually. Border styling, GLX rounded corners and searchable Rofi power launchers verified manually. Other hardware and peripheral functions still need acceptance testing.**
 
@@ -35,7 +35,7 @@ There are only two installation scripts. Both run directly in the terminal with 
 - bspwm longest-side tiling, sxhkd, Polybar, Rofi, Picom, Thunar and independent utilities.
 - Existing Ubuntu keyboard, language and regional preferences are untouched; light application defaults and independent dark desktop utilities, one bar per monitor. Ten numbered workspaces are distributed across connected monitors at first login. A single primary system tray; hotplug and mixed DPI need hardware testing.
 - Existing desktop configuration files are backed up under ~/.config/bspwm-desktop-backup.*. Scripts run directly in the terminal without output redirection.
-- Prefer native commands and ordinary configuration over custom runtime helpers. No automatic AI or optional vendor installers in the main installation. Mozilla and Brave are the only additional APT repositories.
+- Prefer native commands and ordinary configuration over custom runtime helpers. No automatic AI or optional vendor installers in the main installation. Mozilla, Brave and Sublime Text are the only additional APT repositories.
 - Preserve familiar keyboard shortcuts where native bspwm supports them. Do not add compatibility hacks solely to emulate Omarchy.
 
 The underlying package selection and networking approach are adapted from [Dux Desktop on Ubuntu LTS](https://github.com/leematthewjackson/Dux-Desktop-on-Ubuntu-LTS), without installing Dux.
@@ -66,7 +66,7 @@ Launch Azote from Rofi to browse images and set wallpapers graphically. Azote us
 
 ## Everyday applications
 
-Alacritty is the default terminal, selected after testing faster launches. Kitty may remain installed as an optional backup on existing machines; fresh builds do not explicitly install it. Thunar starts in daemon mode via XDG autostart to keep the file manager ready between launches.
+Alacritty is the default terminal, selected after testing faster launches. Kitty may remain installed as an optional backup on existing machines; fresh builds do not explicitly install it. Thunar starts in daemon mode via XDG autostart to keep the file manager ready between launches. Ubuntu’s xfce4-helpers package and `~/.config/xfce4/helpers.rc` select Alacritty for Thunar’s Open Terminal Here action.
 
 APT: VLC, Flameshot, CopyQ, Thunar, Alacritty, GNOME Text Editor and Calculator.
 Mozilla APT: native Firefox (default browser and PDF viewer), installed using the [official Ubuntu instructions](https://support.mozilla.org/kb/install-firefox-linux), with signing-key verification and APT pinning to avoid Snap.
@@ -78,7 +78,9 @@ Nextcloud starts in the tray at login; sign in manually. CopyQ starts automatica
 
 Brave APT: native Chromium-based secondary browser, installed using the [official stable release instructions](https://brave.com/linux/). Firefox remains the default.
 
-Optional: see [extras/README.md](extras/README.md) for independent ArtCraft, Sublime Text and Claude Code installers, plus a standalone Brave installer for manual use. Desktop+ is not included. The main installer never calls any extra.
+Sublime Text APT: native stable code editor, installed using the [official instructions](https://www.sublimetext.com/docs/linux_repositories.html). GNOME Text Editor remains the plain-text default.
+
+Optional: see [extras/README.md](extras/README.md) for independent ArtCraft and Claude Code installers, plus standalone Brave and Sublime Text installers for manual use. Desktop+ is not included. The main installer never calls any extra.
 
 ## Maintenance
 

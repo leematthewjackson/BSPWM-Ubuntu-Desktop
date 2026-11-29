@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Read-only checks; no repair or secret retrieval.
-for cmd in gthumb nextcloud firefox brave-browser alacritty bspc sxhkd polybar rofi picom nmcli wpctl flatpak secret-tool lpstat flameshot copyq vlc azote feh; do
+for cmd in gthumb nextcloud firefox brave-browser subl alacritty bspc sxhkd polybar rofi picom nmcli wpctl flatpak secret-tool lpstat flameshot copyq vlc azote feh; do
  command -v "$cmd" >/dev/null && echo "OK command $cmd" || echo "MISSING $cmd"
 done
 for unit in lightdm NetworkManager cups bluetooth; do systemctl is-active "$unit" | xargs echo "$unit:"; done
@@ -20,7 +20,8 @@ done
 for type in inode/directory text/plain text/html application/pdf image/png video/mp4 application/zip; do
  echo "Default $type: $(xdg-mime query default "$type")"
 done
-echo "Manual app tests: Super+E emoji paste, Print screenshot, Super+Ctrl+V clipboard, Nextcloud tray, browser/editor launch, file associations."
+echo "Thunar terminal helper: $(grep '^TerminalEmulator=' "$HOME/.config/xfce4/helpers.rc" 2>/dev/null)"
+echo "Manual app tests: Thunar Open Terminal Here, Super+E emoji paste, Print screenshot, Super+Ctrl+V clipboard, Nextcloud tray, browser/editor launch, file associations."
 echo "Review CopyQ privacy settings; this check does not read clipboard contents."
 
 agent=/usr/libexec/polkit-mate-authentication-agent-1
@@ -37,6 +38,6 @@ echo "Portal preferences:"; cat "$HOME/.config/xdg-desktop-portal/bspwm-portals.
 echo "Critical manual check: suspend and close lid, resume must require password."
 
 # Optional apps are informational, not requirements for a healthy desktop.
-for cmd in subl claude; do
+for cmd in claude; do
  if command -v "$cmd" >/dev/null; then echo "OPTIONAL installed: $cmd"; else echo "OPTIONAL not installed: $cmd"; fi
 done

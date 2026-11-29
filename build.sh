@@ -8,7 +8,7 @@ sudo -v
 
 echo "==> Install desktop and utilities"
 sudo apt install -y file xorg bspwm sxhkd polybar rofi picom lightdm lightdm-gtk-greeter \
- azote feh python3-xlib dunst thunar thunar-archive-plugin thunar-volman tumbler xarchiver \
+ azote feh python3-xlib dunst thunar thunar-archive-plugin thunar-volman xfce4-helpers tumbler xarchiver \
  alacritty flameshot arandr autorandr redshift xfce4-power-manager light-locker \
  mate-polkit dex copyq lxappearance gnome-text-editor x11-xserver-utils xclip gnome-calculator playerctl \
  blueman pavucontrol seahorse system-config-printer network-manager-gnome vlc nextcloud-desktop gthumb
@@ -51,6 +51,13 @@ sudo curl -fsSLo /usr/share/keyrings/brave-browser-archive-keyring.gpg https://b
 sudo curl -fsSLo /etc/apt/sources.list.d/brave-browser-release.sources https://brave-browser-apt-release.s3.brave.com/brave-browser.sources
 sudo apt update
 sudo apt install -y brave-browser
+
+echo "==> Install native Sublime Text from its official APT repository"
+# https://www.sublimetext.com/docs/linux_repositories.html
+wget -qO - https://download.sublimetext.com/sublimehq-pub.gpg | sudo tee /etc/apt/keyrings/sublimehq-pub.asc >/dev/null
+printf 'Types: deb\nURIs: https://download.sublimetext.com/\nSuites: apt/stable/\nSigned-By: /etc/apt/keyrings/sublimehq-pub.asc\n' | sudo tee /etc/apt/sources.list.d/sublime-text.sources >/dev/null
+sudo apt update
+sudo apt install -y sublime-text
 
 echo "==> Install personal applications"
 sudo flatpak install --system -y flathub com.tomjwatson.Emote

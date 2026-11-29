@@ -1,6 +1,6 @@
 # Optional applications
 
-None of these scripts is invoked by install.sh. Run from the repository as your normal user, only if wanted.
+None of these scripts is invoked by base.sh or build.sh. Brave and Sublime Text are now installed directly by build.sh; their standalone scripts are retained for manual use on other installations. Run from the repository as your normal user, only if wanted.
 
 - `./extras/artcraft.sh`: adds ArtCraft APT repository, verifies the signing fingerprint inherited from My-Mint-Setup, installs AniCraft, DeckCraft, EffectCraft, FigCraft, FilmCraft, GridCraft, PDFCraft, PhotoCraft, SoundCraft, VectorCraft and WordCraft. Verify current vendor instructions before running. MCP configuration is not included.
 - `./extras/brave.sh`: installs Brave from its official APT repository. Independently verify all primary signing fingerprints using official vendor information before entering them.
