@@ -62,7 +62,7 @@ Dunst draws its own 20px rounded notification corners, with 14px vertical and 18
 
 ## Wallpaper
 
-Launch Azote from Rofi to browse images and set wallpapers graphically. Azote uses Feh on X11; bspwm restores the saved ~/.fehbg at login. Until an image is chosen, the background is dark. Both packages come from Ubuntu Universe.
+Launch Azote from Rofi to browse images and set wallpapers graphically. Azote uses Feh on X11; bspwm restores the saved ~/.fehbg at login. The build downloads the selected [Daniel Leone photograph from Unsplash](https://unsplash.com/photos/g30P1zcOzXo) to `/usr/share/backgrounds/bspwm-default.jpg`. The desktop uses it until you choose your own wallpaper in Azote. LightDM uses the same default photograph through `/etc/lightdm/lightdm-gtk-greeter.conf.d/90-bspwm-wallpaper.conf`; the existing greeter theme is unchanged. If the download fails, installation continues with the existing login background and a solid desktop background. Both wallpaper tools come from Ubuntu Universe.
 
 ## Everyday applications
 

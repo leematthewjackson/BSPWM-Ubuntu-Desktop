@@ -7,7 +7,7 @@ PROJECT="$PWD"
 sudo -v
 
 echo "==> Install desktop and utilities"
-sudo apt install -y xorg bspwm sxhkd polybar rofi picom lightdm lightdm-gtk-greeter \
+sudo apt install -y file xorg bspwm sxhkd polybar rofi picom lightdm lightdm-gtk-greeter \
  azote feh python3-xlib dunst thunar thunar-archive-plugin thunar-volman tumbler xarchiver \
  alacritty flameshot arandr autorandr redshift xfce4-power-manager light-locker \
  mate-polkit dex copyq lxappearance gnome-text-editor x11-xserver-utils xclip gnome-calculator playerctl \
@@ -125,6 +125,23 @@ Section "InputClass"
     Option "TappingDrag" "on"
 EndSection
 EOF
+
+# Shared desktop and login wallpaper, readable by the LightDM greeter.
+echo "==> Install default wallpaper"
+wallpaper=/usr/share/backgrounds/bspwm-default.jpg
+if [[ ! -s "$wallpaper" ]]; then
+ wallpaper_tmp=$(mktemp)
+ if wget -q --timeout=30 --tries=2 -O "$wallpaper_tmp" 'https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?ixlib=rb-4.1.0&q=85&fm=jpg&crop=entropy&cs=srgb&dl=daniel-leone-g30P1zcOzXo-unsplash.jpg' && [[ $(file -b --mime-type "$wallpaper_tmp") == image/jpeg ]]; then
+  sudo install -D -m 644 "$wallpaper_tmp" "$wallpaper"
+ else
+  echo "Default wallpaper unavailable; keeping the existing login background and solid desktop fallback." >&2
+ fi
+ rm -f "$wallpaper_tmp"
+fi
+if [[ -s "$wallpaper" ]]; then
+ sudo install -d -m 755 /etc/lightdm/lightdm-gtk-greeter.conf.d
+ printf '[greeter]\nbackground=%s\nuser-background=false\n' "$wallpaper" | sudo tee /etc/lightdm/lightdm-gtk-greeter.conf.d/90-bspwm-wallpaper.conf >/dev/null
+fi
 
 echo "==> Configure graphical login"
 # Use the normal Ubuntu package configuration interface if GDM was selected.

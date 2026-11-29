@@ -54,6 +54,8 @@ fi
 "$HOME/.config/polybar/launch.sh" &
 if [[ -f "$HOME/.fehbg" ]]; then
  sh "$HOME/.fehbg" || xsetroot -solid '#1e1e2e'
+elif [[ -r /usr/share/backgrounds/bspwm-default.jpg ]]; then
+ feh --no-fehbg --bg-fill /usr/share/backgrounds/bspwm-default.jpg || xsetroot -solid '#1e1e2e'
 else
  xsetroot -solid '#1e1e2e'
 fi
