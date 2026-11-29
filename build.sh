@@ -45,6 +45,13 @@ EOF
 sudo apt update
 sudo apt install -y firefox
 
+echo "==> Install native Brave from its official APT repository"
+# https://brave.com/linux/ (Debian, Ubuntu, Mint; stable release)
+sudo curl -fsSLo /usr/share/keyrings/brave-browser-archive-keyring.gpg https://brave-browser-apt-release.s3.brave.com/brave-browser-archive-keyring.gpg
+sudo curl -fsSLo /etc/apt/sources.list.d/brave-browser-release.sources https://brave-browser-apt-release.s3.brave.com/brave-browser.sources
+sudo apt update
+sudo apt install -y brave-browser
+
 echo "==> Install personal applications"
 sudo flatpak install --system -y flathub com.tomjwatson.Emote
 

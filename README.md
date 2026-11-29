@@ -1,6 +1,6 @@
 # BSPWM Ubuntu Desktop
 
-Personal keyboard-first X11 desktop on Ubuntu Server 26.04 LTS. No Dux, Omarchy, Hyprland, Snap or AI runtime. The main installer uses Ubuntu repositories, Mozilla’s official Firefox APT repository and Flathub. Other vendor repositories and installers are separate, optional extras.
+Personal keyboard-first X11 desktop on Ubuntu Server 26.04 LTS. No Dux, Omarchy, Hyprland, Snap or AI runtime. The main installer uses Ubuntu repositories, Mozilla’s official Firefox APT repository, Brave’s official APT repository and Flathub. Other vendor repositories and installers are separate, optional extras.
 
 **Status: two-stage installation successfully tested on a ThinkPad P53 (27 November 2026). Desktop login, core autostart, NVIDIA, Ethernet and audio detection confirmed. Brightness group membership, Polybar spacing and Rofi theme verified manually. Border styling, GLX rounded corners and searchable Rofi power launchers verified manually. Other hardware and peripheral functions still need acceptance testing.**
 
@@ -35,7 +35,7 @@ There are only two installation scripts. Both run directly in the terminal with 
 - bspwm longest-side tiling, sxhkd, Polybar, Rofi, Picom, Thunar and independent utilities.
 - Existing Ubuntu keyboard, language and regional preferences are untouched; light application defaults and independent dark desktop utilities, one bar per monitor. Ten numbered workspaces are distributed across connected monitors at first login. A single primary system tray; hotplug and mixed DPI need hardware testing.
 - Existing desktop configuration files are backed up under ~/.config/bspwm-desktop-backup.*. Scripts run directly in the terminal without output redirection.
-- Prefer native commands and ordinary configuration over custom runtime helpers. No automatic AI or vendor installers in the main installation. Mozilla’s official Firefox repository is the sole additional APT repository.
+- Prefer native commands and ordinary configuration over custom runtime helpers. No automatic AI or optional vendor installers in the main installation. Mozilla and Brave are the only additional APT repositories.
 - Preserve familiar keyboard shortcuts where native bspwm supports them. Do not add compatibility hacks solely to emulate Omarchy.
 
 The underlying package selection and networking approach are adapted from [Dux Desktop on Ubuntu LTS](https://github.com/leematthewjackson/Dux-Desktop-on-Ubuntu-LTS), without installing Dux.
@@ -76,7 +76,9 @@ Nextcloud Desktop is installed natively from Ubuntu APT (`nextcloud-desktop`).
 
 Nextcloud starts in the tray at login; sign in manually. CopyQ starts automatically; review its history limits and password/sensitive clipboard handling before use. Super+E opens Emote, Print opens Flameshot, Super+Ctrl+V opens CopyQ. Ctrl+Alt+T and Ctrl+Alt+L are additional Mint-style shortcuts.
 
-Optional: see [extras/README.md](extras/README.md) for independent ArtCraft, Brave, Sublime Text and Claude Code installers. Desktop+ is not included. The main installer never calls any extra.
+Brave APT: native Chromium-based secondary browser, installed using the [official stable release instructions](https://brave.com/linux/). Firefox remains the default.
+
+Optional: see [extras/README.md](extras/README.md) for independent ArtCraft, Sublime Text and Claude Code installers, plus a standalone Brave installer for manual use. Desktop+ is not included. The main installer never calls any extra.
 
 ## Maintenance
 
