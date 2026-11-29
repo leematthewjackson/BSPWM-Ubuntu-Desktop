@@ -1,4 +1,5 @@
 [global]
+scale = 1
 corner_radius = 20
 font = DejaVu Sans 10
 width = 320

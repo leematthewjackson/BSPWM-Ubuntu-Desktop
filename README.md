@@ -58,7 +58,7 @@ Adwaita cursors default to 24px across native X11 and GTK applications, avoiding
 
 ## Notifications
 
-Dunst draws its own 20px rounded notification corners, with 14px vertical and 18px horizontal padding. Picom excludes notification windows from compositor rounding so the border follows the curve. The font remains DejaVu Sans 10. The installer sets `Xft.dpi: 115` in `~/.Xresources` (loaded by bspwm at login), matching the tested 4K configuration. This affects application scaling globally, not just Dunst. Users can adjust it locally for their display; HD and mixed-display behaviour has not yet been validated.
+Dunst draws its own 20px rounded notification corners, with 14px vertical and 18px horizontal padding. Picom excludes notification windows from compositor rounding so the border follows the curve. The font remains DejaVu Sans 10. The installer sets `Xft.dpi: 96` in `~/.Xresources` and bspwm sets `xrandr --dpi 96` at session startup, providing a 100% logical DPI baseline without changing display resolution. Dunst uses `scale = 1` rather than automatic HiDPI scaling. Application-specific zoom settings remain independent. The combined 96 DPI configuration still needs runtime validation on HD and high-resolution displays.
 
 ## Wallpaper
 

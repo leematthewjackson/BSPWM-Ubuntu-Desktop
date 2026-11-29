@@ -86,7 +86,7 @@ cursor_resources=$(mktemp)
 if [[ -f "$HOME/.Xresources" ]]; then
  sed -E '/^[[:space:]]*(Xcursor\.(theme|size)|Xft\.dpi)[[:space:]]*:/d' "$HOME/.Xresources" > "$cursor_resources"
 fi
-printf 'Xcursor.theme: Adwaita\nXcursor.size: 24\nXft.dpi: 115\n' >> "$cursor_resources"
+printf 'Xcursor.theme: Adwaita\nXcursor.size: 24\nXft.dpi: 96\n' >> "$cursor_resources"
 if ! cmp -s "$cursor_resources" "$HOME/.Xresources"; then
  if [[ -e "$HOME/.Xresources" ]]; then cp -a -- "$HOME/.Xresources" "$backup/.Xresources"; fi
  install -m 644 "$cursor_resources" "$HOME/.Xresources"

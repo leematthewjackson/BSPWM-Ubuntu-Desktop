@@ -6,6 +6,8 @@ export PATH="$HOME/.local/bin:$PATH"
 # Explicit cursor size prevents the X11 fallback from choosing 48px on 4K.
 export XCURSOR_THEME=Adwaita
 export XCURSOR_SIZE=24
+# Use a 100% logical DPI baseline without changing native display resolution.
+xrandr --dpi 96
 [[ -f "$HOME/.Xresources" ]] && xrdb -merge "$HOME/.Xresources"
 dbus-update-activation-environment --systemd DISPLAY XAUTHORITY XDG_CURRENT_DESKTOP XDG_SESSION_DESKTOP PATH XCURSOR_THEME XCURSOR_SIZE
 # Allocate ten named workspaces across connected outputs on initial startup.
