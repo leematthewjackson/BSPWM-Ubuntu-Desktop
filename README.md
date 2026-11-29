@@ -58,7 +58,7 @@ Adwaita cursors default to 24px across native X11 and GTK applications, avoiding
 
 ## Notifications
 
-Focused windows and notification frames use Neon Mint (`#00FFAA`); inactive borders retain their muted colours. Polybar uses the same accent for the focused workspace, status separators, volume bar and bottom edge, with a dark charcoal background. Existing status modules and tray behaviour are retained.
+Focused windows and notification frames use Neon Mint (`#00FFAA`); inactive borders retain their muted colours. Polybar uses the same accent for the focused workspace, status separators, volume bar and bottom edge, with a dark charcoal background. Existing status modules and tray behaviour are retained. Rofi uses the same charcoal background and Neon Mint border and selection, retaining its existing font, icons, dimensions and 10px window radius.
 
 Dunst draws its own 10px rounded notification corners, with 14px vertical and 18px horizontal padding. Picom excludes notification windows from compositor rounding so the border follows the curve. The font remains DejaVu Sans 10. The installer sets `Xft.dpi: 96` in `~/.Xresources` and bspwm sets `xrandr --dpi 96` at session startup, providing a 100% logical DPI baseline without changing display resolution. Dunst uses `scale = 1` rather than automatic HiDPI scaling. Application-specific zoom settings remain independent. The combined 96 DPI configuration still needs runtime validation on HD and high-resolution displays.
 

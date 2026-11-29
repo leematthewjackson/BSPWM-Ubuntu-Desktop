@@ -8,17 +8,19 @@ configuration {
 @theme "default"
 
 * {
-    background: #1e1e2e;
+    background: #141a20;
     foreground: #cdd6f4;
-    normal-background: #1e1e2e;
+    normal-background: #141a20;
     normal-foreground: #cdd6f4;
-    alternate-normal-background: #1e1e2e;
+    alternate-normal-background: #141a20;
     alternate-normal-foreground: #cdd6f4;
-    selected-normal-background: #45475a;
-    selected-normal-foreground: #ffffff;
+    selected-normal-background: #00FFAA;
+    selected-normal-foreground: #141a20;
+    selected-active-background: #00FFAA;
+    selected-active-foreground: #141a20;
     background-color: @background;
     text-color: @foreground;
-    border-color: #89b4fa;
+    border-color: #00FFAA;
 }
 
 window {
@@ -26,6 +28,17 @@ window {
     border: 2px;
     border-radius: 10px;
     padding: 12px;
+}
+
+inputbar {
+    padding: 8px;
+    spacing: 8px;
+    border: 0 0 1px 0;
+    border-color: #45475a;
+}
+
+prompt {
+    text-color: #00FFAA;
 }
 
 element {
