@@ -24,7 +24,9 @@ add() {
   if [[ -L "$parent" ]]; then printf 'SKIP symlinked directory: %s\n' "$parent"; return; fi
   parent=$(dirname "$parent")
  done
- if [[ -f "$dest" ]] && cmp -s "$src" "$dest" && [[ $(stat -c %a "$dest") == "$mode" ]]; then return; fi
+ if [[ "$mode" == remove ]]; then
+  [[ -f "$dest" ]] || return 0
+ elif [[ -f "$dest" ]] && cmp -s "$src" "$dest" && [[ $(stat -c %a "$dest") == "$mode" ]]; then return; fi
  sources+=("$src"); targets+=("$dest"); modes+=("$mode")
 }
 while IFS= read -r -d '' src; do
@@ -37,12 +39,23 @@ while IFS= read -r -d '' src; do
  add "$src" "$HOME/.local/bin/${src#bin/}" 755
 done < <(find bin -maxdepth 1 -type f -print0 | sort -z)
 add KEYBINDINGS.md "$HOME/.config/bspwm/KEYBINDINGS.md" 644
+# Cumulative, explicit list of retired project-owned files. Never infer deletions.
+# Keep entries for machines that skip releases.
+if [[ -f "$HOME/.config/autostart/Nextcloud.desktop" ]]; then
+ add /dev/null "$HOME/.config/autostart/bspwm-nextcloud.desktop" remove
+elif [[ -f "$HOME/.config/autostart/bspwm-nextcloud.desktop" ]]; then
+ echo "KEEP legacy Nextcloud launcher: enable Nextcloud's own launch-on-startup setting first."
+fi
 echo "Checkout: $(git rev-parse --short HEAD)"
 echo "Scope: managed user configuration and desktop tools only; no packages or system settings."
 if (( ${#sources[@]} == 0 )); then echo "All managed files are current."; exit 0; fi
 echo "${#sources[@]} file(s) differ:"
 for i in "${!sources[@]}"; do
- printf '\n%s (mode %s)\n' "${targets[i]}" "${modes[i]}"
+ if [[ "${modes[i]}" == remove ]]; then
+  printf '\nREMOVE obsolete file: %s\n' "${targets[i]}"
+ else
+  printf '\n%s (mode %s)\n' "${targets[i]}" "${modes[i]}"
+ fi
  if [[ -f "${targets[i]}" ]]; then
   diff -u -- "${targets[i]}" "${sources[i]}" || [[ $? == 1 ]]
  else
@@ -54,7 +67,11 @@ backup=
 applied=0
 for i in "${!sources[@]}"; do
  dest=${targets[i]}
- printf 'Apply %s? [y/N] ' "$dest"
+ if [[ "${modes[i]}" == remove ]]; then
+  printf 'Remove obsolete %s (back up first)? [y/N] ' "$dest"
+ else
+  printf 'Apply %s? [y/N] ' "$dest"
+ fi
  read -r answer || break
  [[ $answer == y || $answer == Y || $answer == yes ]] || continue
  if [[ -z $backup ]]; then
@@ -69,7 +86,11 @@ for i in "${!sources[@]}"; do
  else
   printf '%s\n' "$dest" >> "$backup/new-files.txt"
  fi
- install -D -m "${modes[i]}" -- "${sources[i]}" "$dest"
+ if [[ "${modes[i]}" == remove ]]; then
+  rm -- "$dest"
+ else
+  install -D -m "${modes[i]}" -- "${sources[i]}" "$dest"
+ fi
  ((applied+=1))
 done
 echo "$applied file(s) updated."

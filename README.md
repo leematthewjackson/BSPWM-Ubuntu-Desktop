@@ -76,7 +76,7 @@ Flathub: Emote.
 Ubuntu APT: gThumb (default image viewer, with browsing and basic editing).
 Nextcloud Desktop is installed natively from Ubuntu APT (`nextcloud-desktop`).
 
-Nextcloud starts in the tray at login; sign in manually. CopyQ starts automatically; review its history limits and password/sensitive clipboard handling before use. Super+E opens Emote, Print opens Flameshot, Super+Ctrl+V opens CopyQ. Ctrl+Alt+T and Ctrl+Alt+L are additional Mint-style shortcuts.
+Sign in to Nextcloud manually and enable its own launch-on-system-startup setting. The desktop does not install a second Nextcloud autostart entry. Sync offers to back up and remove the old project launcher when Nextcloud.desktop exists; otherwise it keeps the old launcher until the replacement is present. CopyQ starts automatically; review its history limits and password/sensitive clipboard handling before use. Super+E opens Emote, Print opens Flameshot, Super+Ctrl+V opens CopyQ. Ctrl+Alt+T and Ctrl+Alt+L are additional Mint-style shortcuts.
 
 Brave APT: native Chromium-based secondary browser, installed using the [official stable release instructions](https://brave.com/linux/). Firefox remains the default.
 
@@ -94,7 +94,7 @@ From the existing repository checkout:
     ./sync.sh --dry-run
     ./sync.sh
 
-The optional sync tool compares only the repository's managed user configuration, desktop tools and keyboard reference against their installed copies. It shows unified diffs and asks separately before replacing each differing file, including local customisations. Existing files are backed up under ~/.config/bspwm-sync-backup.* with their home-relative paths; newly created files are listed in new-files.txt. Identical files are skipped. Log out and back in after applying changes. No sudo, package installation/removal, system settings, personal data, or automatic Git pulls. Future package and system changes require explicit migration instructions; this initial sync version handles user files only.
+The optional sync tool compares only the repository's managed user configuration, desktop tools and keyboard reference against their installed copies. It shows unified diffs and asks separately before replacing each differing file, including local customisations. Existing files are backed up under ~/.config/bspwm-sync-backup.* with their home-relative paths; newly created files are listed in new-files.txt. Identical files are skipped. A cumulative explicit list of obsolete project-owned files is also supported: each removal is previewed, individually confirmed and backed up. No arbitrary files are deleted. Log out and back in after applying changes. No sudo, package installation/removal, system settings, personal data, or automatic Git pulls. Future package and system changes require explicit migration instructions; this initial sync version handles user files only.
 
 
 As in the Dux setup, Snap is purged and pinned out. Ubuntu Server metapackages may be removed because they depend on snapd; no automatic autoremove is performed. Never run autoremove blindly. Review metapackage requirements before a future Ubuntu release upgrade.

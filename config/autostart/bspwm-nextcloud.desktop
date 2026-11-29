@@ -1,6 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=Nextcloud
-Exec=/usr/bin/nextcloud --background
-Icon=Nextcloud
-OnlyShowIn=BSPWM;
