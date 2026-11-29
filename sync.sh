@@ -1,0 +1,76 @@
+#!/usr/bin/env bash
+# Sync explicitly managed user files from the current repository checkout.
+set -euo pipefail
+cd -- "$(dirname -- "$0")"
+[[ $EUID != 0 ]] || { echo "Run as your normal desktop user."; exit 1; }
+dry=no
+case "$#" in
+ 0) ;;
+ 1) [[ $1 == --dry-run ]] || { echo "Usage: ./sync.sh [--dry-run]"; exit 1; }; dry=yes ;;
+ *) echo "Usage: ./sync.sh [--dry-run]"; exit 1 ;;
+esac
+sources=()
+targets=()
+modes=()
+add() {
+ local src=$1 dest=$2 mode=$3
+ if [[ -L "$dest" || ( -e "$dest" && ! -f "$dest" ) ]]; then
+  printf 'SKIP unusual destination: %s\n' "$dest"
+  return
+ fi
+ local parent
+ parent=$(dirname "$dest")
+ while [[ $parent != "$HOME" && $parent != / ]]; do
+  if [[ -L "$parent" ]]; then printf 'SKIP symlinked directory: %s\n' "$parent"; return; fi
+  parent=$(dirname "$parent")
+ done
+ if [[ -f "$dest" ]] && cmp -s "$src" "$dest" && [[ $(stat -c %a "$dest") == "$mode" ]]; then return; fi
+ sources+=("$src"); targets+=("$dest"); modes+=("$mode")
+}
+while IFS= read -r -d '' src; do
+ rel=${src#config/}
+ mode=644
+ case "$rel" in bspwm/bspwmrc|polybar/launch.sh) mode=755 ;; esac
+ add "$src" "$HOME/.config/$rel" "$mode"
+done < <(find config -type f -print0 | sort -z)
+while IFS= read -r -d '' src; do
+ add "$src" "$HOME/.local/bin/${src#bin/}" 755
+done < <(find bin -maxdepth 1 -type f -print0 | sort -z)
+add KEYBINDINGS.md "$HOME/.config/bspwm/KEYBINDINGS.md" 644
+echo "Checkout: $(git rev-parse --short HEAD)"
+echo "Scope: managed user configuration and desktop tools only; no packages or system settings."
+if (( ${#sources[@]} == 0 )); then echo "All managed files are current."; exit 0; fi
+echo "${#sources[@]} file(s) differ:"
+for i in "${!sources[@]}"; do
+ printf '\n%s (mode %s)\n' "${targets[i]}" "${modes[i]}"
+ if [[ -f "${targets[i]}" ]]; then
+  diff -u -- "${targets[i]}" "${sources[i]}" || [[ $? == 1 ]]
+ else
+  diff -u -- /dev/null "${sources[i]}" || [[ $? == 1 ]]
+ fi
+done
+[[ $dry == no ]] || { echo "Preview only; nothing changed."; exit 0; }
+backup=
+applied=0
+for i in "${!sources[@]}"; do
+ dest=${targets[i]}
+ printf 'Apply %s? [y/N] ' "$dest"
+ read -r answer || break
+ [[ $answer == y || $answer == Y || $answer == yes ]] || continue
+ if [[ -z $backup ]]; then
+  mkdir -p "$HOME/.config"
+  backup=$(mktemp -d "$HOME/.config/bspwm-sync-backup.XXXXXXXX")
+  chmod 700 "$backup"
+ fi
+ if [[ -f "$dest" ]]; then
+  rel=${dest#"$HOME/"}
+  mkdir -p "$backup/$(dirname "$rel")"
+  cp -a -- "$dest" "$backup/$rel"
+ else
+  printf '%s\n' "$dest" >> "$backup/new-files.txt"
+ fi
+ install -D -m "${modes[i]}" -- "${sources[i]}" "$dest"
+ ((applied+=1))
+done
+echo "$applied file(s) updated."
+if [[ -n $backup ]]; then echo "Backup: $backup"; echo "Log out and back in to apply desktop changes."; fi

@@ -27,7 +27,7 @@ Omit --nvidia for Intel/AMD. This stage follows Dux's working base setup: update
 
 The NVIDIA check is only for NVIDIA installations. Confirm networking works before proceeding. Select lightdm if Ubuntu prompts for a display manager. After the second reboot choose bspwm at LightDM and log in. Super+Enter opens Alacritty; run desktop-doctor.
 
-There are only two installation scripts. Both run directly in the terminal with normal sudo and package prompts. No external desktop framework is installed. Optional vendor apps remain independent.
+There are two installation scripts; the optional sync.sh maintains existing installations. Both run directly in the terminal with normal sudo and package prompts. No external desktop framework is installed. Optional vendor apps remain independent.
 
 ## Design
 
@@ -58,6 +58,8 @@ Adwaita cursors default to 24px across native X11 and GTK applications, avoiding
 
 ## Notifications
 
+Focused windows and notification frames use Neon Mint (`#00FFAA`); inactive borders retain their muted colours.
+
 Dunst draws its own 20px rounded notification corners, with 14px vertical and 18px horizontal padding. Picom excludes notification windows from compositor rounding so the border follows the curve. The font remains DejaVu Sans 10. The installer sets `Xft.dpi: 96` in `~/.Xresources` and bspwm sets `xrandr --dpi 96` at session startup, providing a 100% logical DPI baseline without changing display resolution. Dunst uses `scale = 1` rather than automatic HiDPI scaling. Application-specific zoom settings remain independent. The combined 96 DPI configuration still needs runtime validation on HD and high-resolution displays.
 
 ## Wallpaper
@@ -83,6 +85,17 @@ Sublime Text APT: native stable code editor, installed using the [official instr
 Optional: see [extras/README.md](extras/README.md) for independent ArtCraft and Claude Code installers, plus standalone Brave and Sublime Text installers for manual use. Desktop+ is not included. The main installer never calls any extra.
 
 ## Maintenance
+
+### Synchronise an existing desktop
+
+From the existing repository checkout:
+
+    git pull --ff-only
+    ./sync.sh --dry-run
+    ./sync.sh
+
+The optional sync tool compares only the repository's managed user configuration, desktop tools and keyboard reference against their installed copies. It shows unified diffs and asks separately before replacing each differing file, including local customisations. Existing files are backed up under ~/.config/bspwm-sync-backup.* with their home-relative paths; newly created files are listed in new-files.txt. Identical files are skipped. Log out and back in after applying changes. No sudo, package installation/removal, system settings, personal data, or automatic Git pulls. Future package and system changes require explicit migration instructions; this initial sync version handles user files only.
+
 
 As in the Dux setup, Snap is purged and pinned out. Ubuntu Server metapackages may be removed because they depend on snapd; no automatic autoremove is performed. Never run autoremove blindly. Review metapackage requirements before a future Ubuntu release upgrade.
 
