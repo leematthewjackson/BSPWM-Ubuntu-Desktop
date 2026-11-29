@@ -46,6 +46,7 @@ Based on the owner's active Omarchy report, November 2026. These are intended eq
 | Super + Shift + Alt + comma | Notification history item |
 | Super + Ctrl + Alt + comma | Toggle notification silence |
 | Print / Super + Ctrl + Alt + C | Flameshot |
+| Shift+Print | Delayed Flameshot screenshot (5 seconds) |
 | Super + Alt + R | Restart bspwm |
 | Super + Ctrl + Alt + K/B/P | Edit shortcuts/window manager/bar |
 

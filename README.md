@@ -76,7 +76,7 @@ Flathub: Emote.
 Ubuntu APT: gThumb (default image viewer, with browsing and basic editing).
 Nextcloud Desktop is installed natively from Ubuntu APT (`nextcloud-desktop`).
 
-Sign in to Nextcloud manually and enable its own launch-on-system-startup setting. The desktop does not install a second Nextcloud autostart entry. Sync offers to back up and remove the old project launcher when Nextcloud.desktop exists; otherwise it keeps the old launcher until the replacement is present. CopyQ starts automatically; review its history limits and password/sensitive clipboard handling before use. Super+E opens Emote, Print opens Flameshot, Super+Ctrl+V opens CopyQ. Ctrl+Alt+T and Ctrl+Alt+L are additional Mint-style shortcuts.
+Sign in to Nextcloud manually and enable its own launch-on-system-startup setting. The desktop does not install a second Nextcloud autostart entry. Sync offers to back up and remove the old project launcher when Nextcloud.desktop exists; otherwise it keeps the old launcher until the replacement is present. CopyQ starts automatically; review its history limits and password/sensitive clipboard handling before use. Super+E opens Emote, Print opens Flameshot, Shift+Print starts a five-second delayed capture, Super+Ctrl+V opens CopyQ. Ctrl+Alt+T and Ctrl+Alt+L are additional Mint-style shortcuts.
 
 Brave APT: native Chromium-based secondary browser, installed using the [official stable release instructions](https://brave.com/linux/). Firefox remains the default.
 
