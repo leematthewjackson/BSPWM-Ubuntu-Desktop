@@ -72,7 +72,7 @@ Alacritty is the default terminal, selected after testing faster launches. Kitty
 
 APT: VLC, Flameshot, CopyQ, Thunar, Alacritty, GNOME Text Editor and Calculator.
 Mozilla APT: native Firefox (default browser and PDF viewer), installed using the [official Ubuntu instructions](https://support.mozilla.org/kb/install-firefox-linux), with signing-key verification and APT pinning to avoid Snap.
-Flathub: Emote.
+Flathub: Emote and [LocalSend](https://localsend.org/download) (local network file transfers). The shared `packages/flatpak.txt` manifest defines required system Flatpaks for fresh builds, sync and Desktop Doctor.
 Ubuntu APT: gThumb (default image viewer, with browsing and basic editing).
 Nextcloud Desktop is installed natively from Ubuntu APT (`nextcloud-desktop`).
 
@@ -94,7 +94,7 @@ From the existing repository checkout:
     ./sync.sh --dry-run
     ./sync.sh
 
-The optional sync tool compares only the repository's managed user configuration, desktop tools and keyboard reference against their installed copies. It shows unified diffs and asks separately before replacing each differing file, including local customisations. Existing files are backed up under ~/.config/bspwm-sync-backup.* with their home-relative paths; newly created files are listed in new-files.txt. Identical files are skipped. A cumulative explicit list of obsolete project-owned files is also supported: each removal is previewed, individually confirmed and backed up. No arbitrary files are deleted. Log out and back in after applying changes. No sudo, package installation/removal, system settings, personal data, or automatic Git pulls. Future package and system changes require explicit migration instructions; this initial sync version handles user files only.
+The optional sync tool compares only the repository's managed user configuration, desktop tools and keyboard reference against their installed copies. It shows unified diffs and asks separately before replacing each differing file, including local customisations. Existing files are backed up under ~/.config/bspwm-sync-backup.* with their home-relative paths; newly created files are listed in new-files.txt. Identical files are skipped. A cumulative explicit list of obsolete project-owned files is also supported: each removal is previewed, individually confirmed and backed up. No arbitrary files are deleted. Log out and back in after applying changes. Sync also previews missing required system Flatpaks from the shared manifest, and asks separately before installing each from Flathub using sudo. It skips installed system Flatpaks, does not upgrade or remove applications, and does not modify system configuration, personal data, or automatically pull Git changes. APT and other system changes still require explicit migration instructions.
 
 
 As in the Dux setup, Snap is purged and pinned out. Ubuntu Server metapackages may be removed because they depend on snapd; no automatic autoremove is performed. Never run autoremove blindly. Review metapackage requirements before a future Ubuntu release upgrade.

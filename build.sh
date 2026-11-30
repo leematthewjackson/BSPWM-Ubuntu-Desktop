@@ -60,7 +60,8 @@ sudo apt update
 sudo apt install -y sublime-text
 
 echo "==> Install personal applications"
-sudo flatpak install --system -y flathub com.tomjwatson.Emote
+mapfile -t required_flatpaks < "$PROJECT/packages/flatpak.txt"
+sudo flatpak install --system -y flathub "${required_flatpaks[@]}"
 
 echo "==> Install desktop configuration"
 # Fresh install: copy the desktop configuration and tools, no OS preferences.
@@ -78,6 +79,7 @@ while IFS= read -r -d '' source; do
 done < <(find "$PROJECT/config" -type f -print0)
 chmod +x "$HOME/.config/bspwm/bspwmrc" "$HOME/.config/polybar/launch.sh"
 install -m 644 "$PROJECT/KEYBINDINGS.md" "$HOME/.config/bspwm/KEYBINDINGS.md"
+install -m 644 "$PROJECT/packages/flatpak.txt" "$HOME/.config/bspwm/flatpak.txt"
 install -m 755 "$PROJECT"/bin/* "$HOME/.local/bin/"
 
 # Standard per-user application launchers, using the existing power confirmation menu.

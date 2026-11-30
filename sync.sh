@@ -39,6 +39,7 @@ while IFS= read -r -d '' src; do
  add "$src" "$HOME/.local/bin/${src#bin/}" 755
 done < <(find bin -maxdepth 1 -type f -print0 | sort -z)
 add KEYBINDINGS.md "$HOME/.config/bspwm/KEYBINDINGS.md" 644
+add packages/flatpak.txt "$HOME/.config/bspwm/flatpak.txt" 644
 # Cumulative, explicit list of retired project-owned files. Never infer deletions.
 # Keep entries for machines that skip releases.
 if [[ -f "$HOME/.config/autostart/Nextcloud.desktop" ]]; then
@@ -47,8 +48,20 @@ elif [[ -f "$HOME/.config/autostart/bspwm-nextcloud.desktop" ]]; then
  echo "KEEP legacy Nextcloud launcher: enable Nextcloud's own launch-on-startup setting first."
 fi
 echo "Checkout: $(git rev-parse --short HEAD)"
-echo "Scope: managed user configuration and desktop tools only; no packages or system settings."
-if (( ${#sources[@]} == 0 )); then echo "All managed files are current."; exit 0; fi
+echo "Scope: managed user files, desktop tools and required system Flatpaks."
+missing_flatpaks=()
+if command -v flatpak >/dev/null; then
+ while IFS= read -r app; do
+  [[ -n "$app" ]] || continue
+  if ! flatpak info --system "$app" >/dev/null 2>&1; then
+   missing_flatpaks+=("$app")
+   echo "INSTALL missing Flatpak: $app"
+  fi
+ done < packages/flatpak.txt
+else
+ echo "Flatpak not available; run the normal base setup before installing required Flatpaks."
+fi
+if (( ${#sources[@]} == 0 && ${#missing_flatpaks[@]} == 0 )); then echo "No pending managed file or Flatpak changes detected."; exit 0; fi
 echo "${#sources[@]} file(s) differ:"
 for i in "${!sources[@]}"; do
  if [[ "${modes[i]}" == remove ]]; then
@@ -94,4 +107,13 @@ for i in "${!sources[@]}"; do
  ((applied+=1))
 done
 echo "$applied file(s) updated."
+installed=0
+for app in "${missing_flatpaks[@]}"; do
+ printf 'Install system Flatpak %s from Flathub? [y/N] ' "$app"
+ read -r answer || break
+ [[ $answer == y || $answer == Y || $answer == yes ]] || continue
+ sudo flatpak install --system -y flathub "$app"
+ ((installed+=1))
+done
+echo "$installed Flatpak application(s) installed."
 if [[ -n $backup ]]; then echo "Backup: $backup"; echo "Log out and back in to apply desktop changes."; fi

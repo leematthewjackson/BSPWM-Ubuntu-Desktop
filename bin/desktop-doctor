@@ -14,9 +14,14 @@ lpstat -e
 echo "Manual tests required: authentication, keyring unlock, screen lock, screen sharing, sleep, printing and monitors."
 
 
-for app in com.tomjwatson.Emote; do
- if flatpak info --system "$app" >/dev/null 2>&1; then echo "OK Flatpak $app"; else echo "MISSING Flatpak $app"; fi
-done
+if [[ -r "$HOME/.config/bspwm/flatpak.txt" ]]; then
+ while IFS= read -r app; do
+  [[ -n "$app" ]] || continue
+  if flatpak info --system "$app" >/dev/null 2>&1; then echo "OK Flatpak $app"; else echo "MISSING Flatpak $app"; fi
+ done < "$HOME/.config/bspwm/flatpak.txt"
+else
+ echo "CHECK required Flatpak manifest missing; run sync.sh."
+fi
 for type in inode/directory text/plain text/html application/pdf image/png video/mp4 application/zip; do
  echo "Default $type: $(xdg-mime query default "$type")"
 done

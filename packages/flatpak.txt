@@ -1,0 +1,2 @@
+com.tomjwatson.Emote
+org.localsend.localsend_app
