@@ -84,6 +84,10 @@ Sublime Text APT: native stable code editor, installed using the [official instr
 
 Optional: see [extras/README.md](extras/README.md) for independent ArtCraft and Claude Code installers, plus standalone Brave and Sublime Text installers for manual use. Desktop+ is not included. The main installer never calls any extra.
 
+## Optional application notes
+
+See [Application Notes](docs/applications/README.md) for tested fixes and installation tips for optional applications. These are not applied automatically.
+
 ## Maintenance
 
 ### Synchronise an existing desktop
