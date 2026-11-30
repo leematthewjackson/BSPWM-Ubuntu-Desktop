@@ -72,7 +72,7 @@ Alacritty is the default terminal, selected after testing faster launches. Kitty
 
 APT: VLC, Flameshot, CopyQ, Thunar, Alacritty, GNOME Text Editor and Calculator.
 Mozilla APT: native Firefox (default browser and PDF viewer), installed using the [official Ubuntu instructions](https://support.mozilla.org/kb/install-firefox-linux), with signing-key verification and APT pinning to avoid Snap.
-Flathub: Emote and [LocalSend](https://localsend.org/download) (local network file transfers). The shared `packages/flatpak.txt` manifest defines required system Flatpaks for fresh builds, sync and Desktop Doctor.
+Flathub: Emote, [LocalSend](https://localsend.org/download) (local network file transfers) and [LibreOffice](https://www.libreoffice.org/) (office suite). The shared `packages/flatpak.txt` manifest defines required system Flatpaks for fresh builds, sync and Desktop Doctor.
 Ubuntu APT: gThumb (default image viewer, with browsing and basic editing).
 Nextcloud Desktop is installed natively from Ubuntu APT (`nextcloud-desktop`).
 

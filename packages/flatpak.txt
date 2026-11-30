@@ -1,2 +1,3 @@
 com.tomjwatson.Emote
 org.localsend.localsend_app
+org.libreoffice.LibreOffice
