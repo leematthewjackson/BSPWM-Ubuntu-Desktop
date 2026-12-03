@@ -7,11 +7,8 @@ PROJECT="$PWD"
 sudo -v
 
 echo "==> Install desktop and utilities"
-sudo apt install -y file xorg bspwm sxhkd polybar rofi picom lightdm lightdm-gtk-greeter \
- azote feh python3-xlib dunst thunar thunar-archive-plugin thunar-volman xfce4-helpers tumbler xarchiver \
- alacritty flameshot arandr autorandr redshift xfce4-power-manager light-locker \
- mate-polkit dex copyq lxappearance gnome-text-editor x11-xserver-utils xclip gnome-calculator playerctl \
- blueman pavucontrol seahorse system-config-printer network-manager-gnome vlc nextcloud-desktop gthumb
+mapfile -t required_apt < "$PROJECT/packages/apt.txt"
+sudo apt install -y "${required_apt[@]}"
 
 echo "==> Install native Firefox from Mozilla"
 # Official Ubuntu Resolute instructions: https://support.mozilla.org/kb/install-firefox-linux
@@ -79,6 +76,7 @@ while IFS= read -r -d '' source; do
 done < <(find "$PROJECT/config" -type f -print0)
 chmod +x "$HOME/.config/bspwm/bspwmrc" "$HOME/.config/polybar/launch.sh"
 install -m 644 "$PROJECT/KEYBINDINGS.md" "$HOME/.config/bspwm/KEYBINDINGS.md"
+install -m 644 "$PROJECT/packages/apt.txt" "$HOME/.config/bspwm/apt.txt"
 install -m 644 "$PROJECT/packages/flatpak.txt" "$HOME/.config/bspwm/flatpak.txt"
 install -m 755 "$PROJECT"/bin/* "$HOME/.local/bin/"
 

@@ -14,6 +14,14 @@ lpstat -e
 echo "Manual tests required: authentication, keyring unlock, screen lock, screen sharing, sleep, printing and monitors."
 
 
+if [[ -r "$HOME/.config/bspwm/apt.txt" ]]; then
+ while IFS= read -r pkg; do
+  [[ -n "$pkg" ]] || continue
+  if [[ $(dpkg-query -W -f='${db:Status-Status}' "$pkg" 2>/dev/null) == installed ]]; then echo "OK APT $pkg"; else echo "MISSING APT $pkg"; fi
+ done < "$HOME/.config/bspwm/apt.txt"
+else
+ echo "CHECK required APT manifest missing; run sync.sh."
+fi
 if [[ -r "$HOME/.config/bspwm/flatpak.txt" ]]; then
  while IFS= read -r app; do
   [[ -n "$app" ]] || continue

@@ -39,6 +39,7 @@ while IFS= read -r -d '' src; do
  add "$src" "$HOME/.local/bin/${src#bin/}" 755
 done < <(find bin -maxdepth 1 -type f -print0 | sort -z)
 add KEYBINDINGS.md "$HOME/.config/bspwm/KEYBINDINGS.md" 644
+add packages/apt.txt "$HOME/.config/bspwm/apt.txt" 644
 add packages/flatpak.txt "$HOME/.config/bspwm/flatpak.txt" 644
 # Cumulative, explicit list of retired project-owned files. Never infer deletions.
 # Keep entries for machines that skip releases.
@@ -48,7 +49,15 @@ elif [[ -f "$HOME/.config/autostart/bspwm-nextcloud.desktop" ]]; then
  echo "KEEP legacy Nextcloud launcher: enable Nextcloud's own launch-on-startup setting first."
 fi
 echo "Checkout: $(git rev-parse --short HEAD)"
-echo "Scope: managed user files, desktop tools and required system Flatpaks."
+echo "Scope: managed user files, desktop tools, required Ubuntu APT packages and system Flatpaks."
+missing_apt=()
+while IFS= read -r pkg; do
+ [[ -n "$pkg" ]] || continue
+ if [[ $(dpkg-query -W -f='${db:Status-Status}' "$pkg" 2>/dev/null) != installed ]]; then
+  missing_apt+=("$pkg")
+  echo "INSTALL missing APT package: $pkg"
+ fi
+done < packages/apt.txt
 missing_flatpaks=()
 if command -v flatpak >/dev/null; then
  while IFS= read -r app; do
@@ -61,7 +70,7 @@ if command -v flatpak >/dev/null; then
 else
  echo "Flatpak not available; run the normal base setup before installing required Flatpaks."
 fi
-if (( ${#sources[@]} == 0 && ${#missing_flatpaks[@]} == 0 )); then echo "No pending managed file or Flatpak changes detected."; exit 0; fi
+if (( ${#sources[@]} == 0 && ${#missing_apt[@]} == 0 && ${#missing_flatpaks[@]} == 0 )); then echo "No pending managed file or package changes detected."; exit 0; fi
 echo "${#sources[@]} file(s) differ:"
 for i in "${!sources[@]}"; do
  if [[ "${modes[i]}" == remove ]]; then
@@ -107,6 +116,16 @@ for i in "${!sources[@]}"; do
  ((applied+=1))
 done
 echo "$applied file(s) updated."
+if (( ${#missing_apt[@]} > 0 )); then
+ printf 'Install %s missing APT package(s)? [y/N] ' "${#missing_apt[@]}"
+ if read -r answer && [[ $answer == y || $answer == Y || $answer == yes ]]; then
+  sudo apt update
+  sudo apt install --no-remove --no-upgrade "${missing_apt[@]}"
+  echo "APT installation command completed."
+ else
+  echo "APT installation skipped."
+ fi
+fi
 installed=0
 for app in "${missing_flatpaks[@]}"; do
  printf 'Install system Flatpak %s from Flathub? [y/N] ' "$app"
