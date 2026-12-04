@@ -47,3 +47,5 @@ gstreamer1.0-plugins-bad
 gstreamer1.0-plugins-ugly
 zip
 filezilla
+numlockx
+build-essential
