@@ -12,3 +12,34 @@ Use Ctrl+Alt+F3 for a TTY and log in as your normal sudo user.
 - If suspend/resume does not require a password, do not use the desktop for sensitive work until fixed.
 
 No full system rollback is provided. Test on a fresh disposable installation.
+
+## Post-Base checks and thermald on desktops
+
+After Base and the first reboot, run:
+
+```bash
+nmcli device status
+nvidia-smi  # NVIDIA machines only
+systemctl --failed
+systemctl is-active systemd-networkd
+```
+
+For the default NetworkManager setup, confirm Ethernet is connected and systemd-networkd is inactive. For custom networking (--keep-network), check the expected network configuration instead.
+
+Tested on 6 December 2026: Ubuntu Server 26.10 on the Fujitsu ESPRIMO P556 (RTX 2060 SUPER). Base completed without script changes; Ethernet and NetworkManager worked after reboot, NVIDIA driver 620.73.04 recognised the GPU and systemd-networkd was inactive. The only failed service was thermald. This records Base testing only, not full desktop acceptance.
+
+If thermald is listed as failed, inspect the current boot log:
+
+```bash
+sudo journalctl -b -u thermald --no-pager
+```
+
+On this desktop the log reported "Non mobile platform, exiting.." followed by "THD engine init failed". This was a platform rejection, not evidence of overheating. If the same reason is confirmed on a desktop where thermald is not required, it can be disabled locally:
+
+```bash
+sudo systemctl disable --now thermald
+sudo systemctl reset-failed thermald
+systemctl --failed
+```
+
+The Fujitsu then reported zero failed units. Do not disable thermald automatically or apply this workaround to laptops or other failures without investigation. This is a machine-specific choice, not an installer change. Continue with Build from the local console once the checks are satisfactory.
