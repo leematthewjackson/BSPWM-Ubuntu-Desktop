@@ -40,7 +40,12 @@ echo "Review CopyQ privacy settings; this check does not read clipboard contents
 agent=/usr/libexec/polkit-mate-authentication-agent-1
 if [[ -n "$agent" && -x "$agent" ]]; then echo "OK Polkit executable: $agent"; else echo "MISSING Polkit executable"; fi
 for proc in nm-applet blueman-applet light-locker xfce4-power-manager picom; do
- echo "$proc process count: $(pgrep -u "$UID" -x "$proc" | wc -l)"
+ # Linux comm names are limited to 15 characters; match argv for the long name.
+ if [[ "$proc" == xfce4-power-manager ]]; then
+  echo "$proc process count: $(pgrep -u "$UID" -f '(^|/)xfce4-power-manager([[:space:]]|$)' | wc -l)"
+ else
+  echo "$proc process count: $(pgrep -u "$UID" -x "$proc" | wc -l)"
+ fi
 done
 echo "Session desktop: ${XDG_CURRENT_DESKTOP:-unset}"
 echo "Firefox package:"; apt-cache policy firefox
