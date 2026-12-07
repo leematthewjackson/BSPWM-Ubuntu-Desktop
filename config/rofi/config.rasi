@@ -2,7 +2,7 @@ configuration {
     modes: "drun,run,window";
     show-icons: true;
     terminal: "alacritty";
-    font: "DejaVu Sans 12";
+    font: "Inter 12";
 }
 
 @theme "default"

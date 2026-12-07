@@ -31,3 +31,7 @@ Result: successful installation and initial diagnostics on this hardware, not fu
 ## Nemo and Yaru acceptance tests (pending)
 
 On Ubuntu 26.04 LTS and 26.10: preview sync, install required packages, apply Nemo defaults, log out/in, check Super+Shift+F, folder opening, Open in Terminal (Alacritty in correct directory), ZIP creation/extraction, Yaru Prussian Green, unchanged wallpaper and absence of a desktop icon window. Test network shares separately; Nemo is not expected to fix SMB transport failures. Verify repeat sync and Desktop Doctor. Only remove old packages after successful tests; review APT removal preview.
+
+## Panel and typography acceptance (pending)
+
+On 26.04 LTS and 26.10, verify bar reservation, tray, monitor placement, workspace navigation, calendar and Controls, Escape/focus dismissal, mute and volume, laptop brightness (absent on desktops without backlight), media controls, settings launch and existing power confirmations. Confirm Inter is selected and terminal font and DPI unchanged. Repeat sync. No runtime test claimed yet.
