@@ -1,6 +1,6 @@
 [Desktop Entry]
 Type=Application
 Name=BSPWM flameshot
-Exec=flameshot
+Exec=sh -c "flameshot config --trayicon false; exec flameshot"
 OnlyShowIn=BSPWM;
 

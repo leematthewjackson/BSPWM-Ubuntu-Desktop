@@ -1,6 +1,6 @@
 [Desktop Entry]
 Type=Application
 Name=BSPWM copyq
-Exec=copyq
+Exec=copyq --start-server config disable_tray true
 OnlyShowIn=BSPWM;
 
