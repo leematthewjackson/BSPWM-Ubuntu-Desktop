@@ -191,6 +191,7 @@ if [[ -s "$wallpaper" ]]; then
 fi
 
 echo "==> Configure graphical login"
+sudo install -D -m 644 "$PROJECT/system/lightdm/91-reboot-appearance.conf" /etc/lightdm/lightdm-gtk-greeter.conf.d/91-reboot-appearance.conf
 # Use the normal Ubuntu package configuration interface if GDM was selected.
 if [[ $(cat /etc/X11/default-display-manager 2>/dev/null || true) != /usr/sbin/lightdm ]] ||
  [[ $(readlink -f /etc/systemd/system/display-manager.service) != /usr/lib/systemd/system/lightdm.service ]]; then
