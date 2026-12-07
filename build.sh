@@ -42,6 +42,25 @@ EOF
 sudo apt update
 sudo apt install -y firefox
 
+# Set an editable Firefox default on fresh installs. Preserve existing policies.
+firefox_policy=/etc/firefox/policies/policies.json
+if [[ ! -e "$firefox_policy" && ! -L "$firefox_policy" ]]; then
+ sudo install -d -m 0755 /etc/firefox/policies
+ sudo tee "$firefox_policy" >/dev/null <<'EOF'
+{
+  "policies": {
+    "Preferences": {
+      "browser.tabs.inTitlebar": {
+        "Value": 0,
+        "Type": "number",
+        "Status": "default"
+      }
+    }
+  }
+}
+EOF
+fi
+
 echo "==> Install native Brave from its official APT repository"
 # https://brave.com/linux/ (Debian, Ubuntu, Mint; stable release)
 sudo curl -fsSLo /usr/share/keyrings/brave-browser-archive-keyring.gpg https://brave-browser-apt-release.s3.brave.com/brave-browser-archive-keyring.gpg
