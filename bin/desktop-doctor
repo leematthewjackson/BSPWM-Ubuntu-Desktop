@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Read-only checks; no repair or secret retrieval.
-for cmd in gthumb nextcloud firefox brave-browser subl alacritty bspc sxhkd polybar rofi picom nmcli wpctl flatpak secret-tool lpstat flameshot copyq vlc azote feh; do
+for cmd in nemo file-roller gthumb nextcloud firefox brave-browser subl alacritty bspc sxhkd polybar rofi picom nmcli wpctl flatpak secret-tool lpstat flameshot copyq vlc azote feh; do
  command -v "$cmd" >/dev/null && echo "OK command $cmd" || echo "MISSING $cmd"
 done
 for unit in lightdm NetworkManager cups bluetooth; do systemctl is-active "$unit" | xargs echo "$unit:"; done
@@ -33,8 +33,10 @@ fi
 for type in inode/directory text/plain text/html application/pdf image/png video/mp4 application/zip; do
  echo "Default $type: $(xdg-mime query default "$type")"
 done
-echo "Thunar terminal helper: $(grep '^TerminalEmulator=' "$HOME/.config/xfce4/helpers.rc" 2>/dev/null)"
-echo "Manual app tests: Thunar Open Terminal Here, Super+E emoji paste, Print screenshot, Super+Ctrl+V clipboard, Nextcloud tray, browser/editor launch, file associations."
+echo "Nemo terminal: $(gsettings get org.cinnamon.desktop.default-applications.terminal exec 2>/dev/null)"
+echo "Nemo desktop icons: $(gsettings get org.nemo.desktop show-desktop-icons 2>/dev/null)"
+echo "GNOME icon theme: $(gsettings get org.gnome.desktop.interface icon-theme 2>/dev/null)"
+echo "Manual app tests: Nemo Open in Terminal, File Roller archive creation, Super+E emoji paste, Print screenshot, Super+Ctrl+V clipboard, Nextcloud tray, browser/editor launch, file associations."
 echo "Review CopyQ privacy settings; this check does not read clipboard contents."
 
 agent=/usr/libexec/polkit-mate-authentication-agent-1

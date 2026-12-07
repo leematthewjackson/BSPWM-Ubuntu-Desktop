@@ -27,3 +27,7 @@ sudo journalctl -b -u autorandr --no-pager
 ```
 
 Result: successful installation and initial diagnostics on this hardware, not full hardware acceptance or release-upgrade validation. Manual tests above remain outstanding unless separately recorded, especially authentication, keyring unlock, screen locking on resume, audio playback, printing, Bluetooth, screen sharing and display hotplug. No installer changes justified by this test.
+
+## Nemo and Yaru acceptance tests (pending)
+
+On Ubuntu 26.04 LTS and 26.10: preview sync, install required packages, apply Nemo defaults, log out/in, check Super+Shift+F, folder opening, Open in Terminal (Alacritty in correct directory), ZIP creation/extraction, Yaru Prussian Green, unchanged wallpaper and absence of a desktop icon window. Test network shares separately; Nemo is not expected to fix SMB transport failures. Verify repeat sync and Desktop Doctor. Only remove old packages after successful tests; review APT removal preview.

@@ -11,12 +11,7 @@ azote
 feh
 python3-xlib
 dunst
-thunar
-thunar-archive-plugin
-thunar-volman
-xfce4-helpers
 tumbler
-xarchiver
 alacritty
 flameshot
 arandr
@@ -49,3 +44,8 @@ zip
 filezilla
 numlockx
 build-essential
+nemo
+nemo-fileroller
+file-roller
+gvfs-fuse
+yaru-theme-icon

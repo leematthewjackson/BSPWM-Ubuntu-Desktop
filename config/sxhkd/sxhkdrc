@@ -15,7 +15,7 @@ super + shift + {Return,b}
 super + shift + alt + b
     firefox --private-window
 super + shift + f
-    thunar
+    nemo --no-desktop
 super + shift + n
     gnome-text-editor
 super + shift + q

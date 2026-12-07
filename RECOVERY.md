@@ -43,3 +43,7 @@ systemctl --failed
 ```
 
 The Fujitsu then reported zero failed units. Do not disable thermald automatically or apply this workaround to laptops or other failures without investigation. This is a machine-specific choice, not an installer change. Continue with Build from the local console once the checks are satisfactory.
+
+## Nemo migration
+
+Sync backs up changed managed files and existing MIME associations and records previous GSettings values in `nemo-gsettings-before.txt`. Decline legacy package removal until Nemo, archive handling and terminal integration are verified. If necessary reinstall the former file manager and archive packages using APT, restore the backed-up files and previous GSettings values, then log out and back in. Never run autoremove automatically.

@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Explicit file-manager setup; run as the desktop user inside the session.
+set -euo pipefail
+command -v nemo >/dev/null
+command -v file-roller >/dev/null
+test -r /usr/share/icons/Yaru-prussiangreen/index.theme
+# Check the installed schemas before changing anything.
+gsettings writable org.nemo.desktop show-desktop-icons | grep -qx true
+gsettings writable org.cinnamon.desktop.default-applications.terminal exec | grep -qx true
+gsettings writable org.gnome.desktop.interface icon-theme | grep -qx true
+gsettings set org.nemo.desktop show-desktop-icons false
+gsettings set org.cinnamon.desktop.default-applications.terminal exec alacritty
+gsettings set org.gnome.desktop.interface icon-theme Yaru-prussiangreen
+xdg-mime default nemo.desktop inode/directory
+xdg-mime default org.gnome.FileRoller.desktop application/zip application/gzip application/x-tar application/x-xz application/x-bzip2 application/x-7z-compressed application/vnd.rar application/x-rar
+echo "Nemo desktop defaults applied."

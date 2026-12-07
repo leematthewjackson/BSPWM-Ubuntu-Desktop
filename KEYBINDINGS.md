@@ -7,7 +7,7 @@ Based on the owner's active Omarchy report, November 2026. These are intended eq
 | Super + Space / Alt + Super + Space | Rofi application launcher |
 | Super + Enter / Ctrl + Alt + T | Alacritty |
 | Super + E | Emote emoji picker |
-| Super + Shift + F | Thunar |
+| Super + Shift + F | Nemo |
 | Super + Shift + B / Enter | Browser |
 | Super + Shift + Alt + B | Private Firefox window |
 | Super + Shift + N | GNOME Text Editor |
