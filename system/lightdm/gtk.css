@@ -1,0 +1,29 @@
+#panel_window,
+#panel_window #menubar,
+#panel_window #menubar > menuitem {
+  background-color: #141a20;
+  background-image: none;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+#panel_window #menubar > menuitem:hover,
+#panel_window #menubar > menuitem:focus {
+  background-color: #26313a;
+}
+
+#clock_menuitem,
+#clock_menuitem label {
+  color: #00ffaa;
+}
+
+#login_window entry:focus {
+  border-color: #00ffaa;
+}
+
+#login_button:not(:disabled) {
+  background-color: #00ffaa;
+  background-image: none;
+  color: #141a20;
+}

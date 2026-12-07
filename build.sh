@@ -192,6 +192,11 @@ fi
 
 echo "==> Configure graphical login"
 sudo install -D -m 644 "$PROJECT/system/lightdm/91-reboot-appearance.conf" /etc/lightdm/lightdm-gtk-greeter.conf.d/91-reboot-appearance.conf
+# GTK reads this stylesheet only in the greeter account.
+greeter_css=/var/lib/lightdm/.config/gtk-3.0/gtk.css
+if [[ -d /var/lib/lightdm && ! -L /var/lib/lightdm && ! -L /var/lib/lightdm/.config && ! -L ${greeter_css%/*} && ! -L $greeter_css && ! -e $greeter_css ]]; then
+ sudo install -D -m 644 "$PROJECT/system/lightdm/gtk.css" "$greeter_css"
+fi
 # Use the normal Ubuntu package configuration interface if GDM was selected.
 if [[ $(cat /etc/X11/default-display-manager 2>/dev/null || true) != /usr/sbin/lightdm ]] ||
  [[ $(readlink -f /etc/systemd/system/display-manager.service) != /usr/lib/systemd/system/lightdm.service ]]; then

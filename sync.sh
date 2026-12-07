@@ -81,19 +81,25 @@ if [[ $(xdg-mime query default inode/directory) == thunar.desktop || -f "$HOME/.
  echo "MIGRATE: Nemo defaults and retired Thunar/Xarchiver packages (separate consent after installation)."
  printf 'Legacy package: %s\n' "${legacy_packages[@]}"
 fi
-greeter_source=system/lightdm/91-reboot-appearance.conf
-greeter_target=/etc/lightdm/lightdm-gtk-greeter.conf.d/91-reboot-appearance.conf
-greeter_pending=no
-if [[ -L /etc/lightdm || -L ${greeter_target%/*} || -L $greeter_target || ( -e $greeter_target && ! -f $greeter_target ) ]]; then
- printf 'SKIP unusual LightDM destination: %s\n' "$greeter_target"
-elif ! cmp -s "$greeter_source" "$greeter_target"; then
- greeter_pending=yes
- printf '\nLightDM appearance (system-wide): %s\n' "$greeter_target"
- greeter_current=/dev/null
- [[ ! -f $greeter_target ]] || greeter_current=$greeter_target
- diff -u -- "$greeter_current" "$greeter_source" || [[ $? == 1 ]]
-fi
-if (( ${#sources[@]} == 0 && ${#missing_apt[@]} == 0 && ${#missing_flatpaks[@]} == 0 )) && [[ $migration == no && $greeter_pending == no ]]; then echo "No pending managed file or package changes detected."; exit 0; fi
+greeter_sources=(system/lightdm/91-reboot-appearance.conf system/lightdm/gtk.css)
+greeter_targets=(/etc/lightdm/lightdm-gtk-greeter.conf.d/91-reboot-appearance.conf /var/lib/lightdm/.config/gtk-3.0/gtk.css)
+greeter_pending=()
+for i in "${!greeter_sources[@]}"; do
+ greeter_target=${greeter_targets[i]}
+ greeter_parent=${greeter_target%/*}
+ if [[ -L $greeter_parent || -L ${greeter_parent%/*} || -L /var/lib/lightdm || -L $greeter_target || ( -e $greeter_target && ! -f $greeter_target ) ]]; then
+  printf 'SKIP unusual LightDM destination: %s\n' "$greeter_target"
+ elif [[ $i == 1 && ! -d /var/lib/lightdm ]]; then
+  continue
+ elif ! cmp -s "${greeter_sources[i]}" "$greeter_target"; then
+  greeter_pending+=("$i")
+  printf '\nLightDM appearance (system-wide): %s\n' "$greeter_target"
+  greeter_current=/dev/null
+  [[ ! -f $greeter_target ]] || greeter_current=$greeter_target
+  diff -u -- "$greeter_current" "${greeter_sources[i]}" || [[ $? == 1 ]]
+ fi
+done
+if (( ${#sources[@]} == 0 && ${#missing_apt[@]} == 0 && ${#missing_flatpaks[@]} == 0 )) && (( ${#greeter_pending[@]} == 0 )) && [[ $migration == no ]]; then echo "No pending managed file or package changes detected."; exit 0; fi
 echo "${#sources[@]} file(s) differ:"
 for i in "${!sources[@]}"; do
  if [[ "${modes[i]}" == remove ]]; then
@@ -149,7 +155,7 @@ if (( ${#missing_apt[@]} > 0 )); then
   echo "APT installation skipped."
  fi
 fi
-if [[ $greeter_pending == yes ]]; then
+if (( ${#greeter_pending[@]} > 0 )); then
  if [[ ! -r /usr/share/themes/Yaru-prussiangreen-dark/gtk-3.0/gtk.css ]]; then
   echo "LightDM appearance skipped: the Yaru dark GTK theme is missing."
  else
@@ -160,14 +166,17 @@ if [[ $greeter_pending == yes ]]; then
     backup=$(mktemp -d "$HOME/.config/bspwm-sync-backup.XXXXXXXX")
     chmod 700 "$backup"
    fi
-   if [[ -f $greeter_target ]]; then
-    greeter_backup="$backup/system$greeter_target"
-    mkdir -p -- "${greeter_backup%/*}"
-    cp -p -- "$greeter_target" "$greeter_backup"
-   else
-    printf '%s\n' "$greeter_target" >> "$backup/new-files.txt"
-   fi
-   sudo install -D -m 644 -- "$greeter_source" "$greeter_target"
+   for i in "${greeter_pending[@]}"; do
+    greeter_target=${greeter_targets[i]}
+    if [[ -f $greeter_target ]]; then
+     greeter_backup="$backup/system$greeter_target"
+     mkdir -p -- "${greeter_backup%/*}"
+     cp -p -- "$greeter_target" "$greeter_backup"
+    else
+     printf '%s\n' "$greeter_target" >> "$backup/new-files.txt"
+    fi
+    sudo install -D -m 644 -- "${greeter_sources[i]}" "$greeter_target"
+   done
    echo "LightDM appearance updated. Reboot when ready to see the new login screen."
   fi
  fi
