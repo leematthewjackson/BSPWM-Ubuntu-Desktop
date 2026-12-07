@@ -43,7 +43,6 @@ bspc config normal_border_color '#313244'
 bspc config active_border_color '#45475a'
 bspc config borderless_monocle true
 bspc config gapless_monocle true
-bspc rule -a RebootPanel manage=off
 bspc rule -a Pavucontrol state=floating
 bspc rule -a Blueman-manager state=floating
 bspc rule -a Arandr state=floating

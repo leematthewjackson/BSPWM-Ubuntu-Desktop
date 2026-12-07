@@ -50,5 +50,3 @@ file-roller
 gvfs-fuse
 yaru-theme-icon
 fonts-inter
-python3-gi
-gir1.2-gtk-3.0

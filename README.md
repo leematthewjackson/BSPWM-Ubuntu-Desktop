@@ -110,7 +110,6 @@ Ubuntu Pro is optional: run pro status, attach your own token interactively if d
 
 See KEYBINDINGS.md, RECOVERY.md and REVIEW.md. No guarantees until acceptance tests pass. Redshift, autorandr and display scaling tools are installed for manual setup; no location or hardware assumptions.
 
+## Typography and bar appearance
 
-## Desktop panels and typography
-
-Inter is installed from Ubuntu APT and used in GTK3, Rofi, Polybar and Dunst; terminal fonts and DPI are unchanged. Polybar uses a rounded inset bar, centred clock and Controls button. Click the clock for a calendar or Controls for network/Bluetooth settings, quiet mode, audio, available backlight, media and power. Panels are on-demand GTK3/Python windows (no Eww build, vendor repository or resident widget daemon). Escape or focus loss closes them. Network and Bluetooth buttons open existing settings applications; brightness is only shown when a backlight is detected. Power uses existing confirmation safeguards. Log out and back in after sync. Runtime testing on both Ubuntu target releases is pending.
+Inter is installed from Ubuntu APT and used in GTK3, Rofi, Polybar and Dunst; terminal fonts and DPI are unchanged. Polybar uses a rounded inset bar and centred clock, retaining existing native status modules and the primary tray. Log out and back in after sync. Runtime testing on both Ubuntu target releases is pending.
