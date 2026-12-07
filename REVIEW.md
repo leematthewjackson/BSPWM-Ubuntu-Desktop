@@ -34,4 +34,4 @@ On Ubuntu 26.04 LTS and 26.10: preview sync, install required packages, apply Ne
 
 ## Bar and typography acceptance (pending)
 
-On 26.04 LTS and 26.10, verify bar reservation, tray, monitor placement, workspace navigation, audio and network controls. Confirm Inter is selected and terminal font and DPI unchanged. Repeat sync. No runtime test claimed yet.
+On 26.04 LTS and 26.10, verify bar reservation, tray, monitor placement, workspace navigation, audio and network controls, Bluetooth settings and power menu; verify Wi-Fi authentication without nm-applet and Bluetooth workflows without blueman-applet. Confirm Ubuntu and Font Awesome are selected and terminal font and DPI unchanged. Repeat sync. No runtime test claimed yet.

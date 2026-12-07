@@ -49,4 +49,5 @@ nemo-fileroller
 file-roller
 gvfs-fuse
 yaru-theme-icon
-fonts-inter
+fonts-ubuntu
+fonts-font-awesome

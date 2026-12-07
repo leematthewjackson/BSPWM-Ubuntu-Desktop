@@ -3,3 +3,4 @@ Type=Application
 Name=blueman
 Exec=blueman-applet
 OnlyShowIn=BSPWM;
+Hidden=true

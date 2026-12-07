@@ -2,7 +2,7 @@ configuration {
     modes: "drun,run,window";
     show-icons: true;
     terminal: "alacritty";
-    font: "Inter 12";
+    font: "Ubuntu 12";
 }
 
 @theme "default"
