@@ -3,4 +3,3 @@ Type=Application
 Name=nm-applet
 Exec=nm-applet
 OnlyShowIn=BSPWM;
-Hidden=true
