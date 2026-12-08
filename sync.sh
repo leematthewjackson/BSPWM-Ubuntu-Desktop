@@ -24,9 +24,7 @@ add() {
   if [[ -L "$parent" ]]; then printf 'SKIP symlinked directory: %s\n' "$parent"; return; fi
   parent=$(dirname "$parent")
  done
- if [[ "$mode" == remove ]]; then
-  [[ -f "$dest" ]] || return 0
- elif [[ -f "$dest" ]] && cmp -s "$src" "$dest" && [[ $(stat -c %a "$dest") == "$mode" ]]; then return; fi
+ if [[ -f "$dest" ]] && cmp -s "$src" "$dest" && [[ $(stat -c %a "$dest") == "$mode" ]]; then return; fi
  sources+=("$src"); targets+=("$dest"); modes+=("$mode")
 }
 while IFS= read -r -d '' src; do
@@ -41,13 +39,6 @@ done < <(find bin -maxdepth 1 -type f -print0 | sort -z)
 add KEYBINDINGS.md "$HOME/.config/bspwm/KEYBINDINGS.md" 644
 add packages/apt.txt "$HOME/.config/bspwm/apt.txt" 644
 add packages/flatpak.txt "$HOME/.config/bspwm/flatpak.txt" 644
-# Cumulative, explicit list of retired project-owned files. Never infer deletions.
-# Keep entries for machines that skip releases.
-if [[ -f "$HOME/.config/autostart/Nextcloud.desktop" ]]; then
- add /dev/null "$HOME/.config/autostart/bspwm-nextcloud.desktop" remove
-elif [[ -f "$HOME/.config/autostart/bspwm-nextcloud.desktop" ]]; then
- echo "KEEP legacy Nextcloud launcher: enable Nextcloud's own launch-on-startup setting first."
-fi
 echo "Checkout: $(git rev-parse --short HEAD)"
 echo "Scope: managed user files, desktop tools, required Ubuntu APT packages and system Flatpaks."
 missing_apt=()
@@ -76,11 +67,7 @@ if (( ${#sources[@]} == 0 && ${#missing_apt[@]} == 0 && ${#missing_flatpaks[@]} 
 fi
 echo "${#sources[@]} file(s) differ:"
 for i in "${!sources[@]}"; do
- if [[ "${modes[i]}" == remove ]]; then
-  printf '\nREMOVE obsolete file: %s\n' "${targets[i]}"
- else
-  printf '\n%s (mode %s)\n' "${targets[i]}" "${modes[i]}"
- fi
+ printf '\n%s (mode %s)\n' "${targets[i]}" "${modes[i]}"
  if [[ -f "${targets[i]}" ]]; then
   diff -u -- "${targets[i]}" "${sources[i]}" || [[ $? == 1 ]]
  else
@@ -92,11 +79,7 @@ backup=
 applied=0
 for i in "${!sources[@]}"; do
  dest=${targets[i]}
- if [[ "${modes[i]}" == remove ]]; then
-  printf 'Remove obsolete %s (back up first)? [y/N] ' "$dest"
- else
-  printf 'Apply %s? [y/N] ' "$dest"
- fi
+ printf 'Apply %s? [y/N] ' "$dest"
  read -r answer || break
  [[ $answer == y || $answer == Y || $answer == yes ]] || continue
  if [[ -z $backup ]]; then
@@ -111,11 +94,7 @@ for i in "${!sources[@]}"; do
  else
   printf '%s\n' "$dest" >> "$backup/new-files.txt"
  fi
- if [[ "${modes[i]}" == remove ]]; then
-  rm -- "$dest"
- else
-  install -D -m "${modes[i]}" -- "${sources[i]}" "$dest"
- fi
+ install -D -m "${modes[i]}" -- "${sources[i]}" "$dest"
  ((applied+=1))
 done
 echo "$applied file(s) updated."
