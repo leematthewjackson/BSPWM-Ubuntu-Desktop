@@ -161,19 +161,14 @@ EOF
 # Shared desktop and login wallpaper, readable by the LightDM greeter.
 echo "==> Install default wallpaper"
 wallpaper=/usr/share/backgrounds/bspwm-default.jpg
+wallpaper_source="$PROJECT/assets/wallpapers/reboot-desktop.jpg"
+[[ -r "$wallpaper_source" ]] || { echo "Bundled wallpaper missing: $wallpaper_source" >&2; exit 1; }
+[[ $(file -b --mime-type "$wallpaper_source") == image/jpeg ]] || { echo "Bundled wallpaper is not a JPEG: $wallpaper_source" >&2; exit 1; }
 if [[ ! -s "$wallpaper" ]]; then
- wallpaper_tmp=$(mktemp)
- if wget -q --timeout=30 --tries=2 -O "$wallpaper_tmp" 'https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?ixlib=rb-4.1.0&q=85&fm=jpg&crop=entropy&cs=srgb&dl=daniel-leone-g30P1zcOzXo-unsplash.jpg' && [[ $(file -b --mime-type "$wallpaper_tmp") == image/jpeg ]]; then
-  sudo install -D -m 644 "$wallpaper_tmp" "$wallpaper"
- else
-  echo "Default wallpaper unavailable; keeping the existing login background and solid desktop fallback." >&2
- fi
- rm -f "$wallpaper_tmp"
+ sudo install -D -m 644 "$wallpaper_source" "$wallpaper"
 fi
-if [[ -s "$wallpaper" ]]; then
- sudo install -d -m 755 /etc/lightdm/lightdm-gtk-greeter.conf.d
- printf '[greeter]\nbackground=%s\nuser-background=false\n' "$wallpaper" | sudo tee /etc/lightdm/lightdm-gtk-greeter.conf.d/90-bspwm-wallpaper.conf >/dev/null
-fi
+sudo install -d -m 755 /etc/lightdm/lightdm-gtk-greeter.conf.d
+printf '[greeter]\nbackground=%s\nuser-background=false\n' "$wallpaper" | sudo tee /etc/lightdm/lightdm-gtk-greeter.conf.d/90-bspwm-wallpaper.conf >/dev/null
 
 echo "==> Configure graphical login"
 sudo install -D -m 644 "$PROJECT/system/lightdm/91-reboot-appearance.conf" /etc/lightdm/lightdm-gtk-greeter.conf.d/91-reboot-appearance.conf
