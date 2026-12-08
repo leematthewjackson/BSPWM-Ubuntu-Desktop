@@ -99,6 +99,22 @@ install -m 644 "$PROJECT/packages/apt.txt" "$HOME/.config/bspwm/apt.txt"
 install -m 644 "$PROJECT/packages/flatpak.txt" "$HOME/.config/bspwm/flatpak.txt"
 install -m 755 "$PROJECT"/bin/* "$HOME/.local/bin/"
 
+# Flameshot 14 uses a screenshot portal that minimal X11 window managers do not
+# provide. Keep its other preferences and select the native X11 capture method.
+flameshot_config="$HOME/.config/flameshot/flameshot.ini"
+mkdir -p "$(dirname "$flameshot_config")"
+if [[ -f "$flameshot_config" ]] && ! grep -q '^useX11LegacyScreenshot=true$' "$flameshot_config"; then
+ mkdir -p "$backup/flameshot"
+ cp -a -- "$flameshot_config" "$backup/flameshot/flameshot.ini"
+fi
+if grep -q '^useX11LegacyScreenshot=' "$flameshot_config" 2>/dev/null; then
+ sed -i 's/^useX11LegacyScreenshot=.*/useX11LegacyScreenshot=true/' "$flameshot_config"
+elif grep -q '^\[General\]$' "$flameshot_config" 2>/dev/null; then
+ sed -i '/^\[General\]$/a useX11LegacyScreenshot=true' "$flameshot_config"
+else
+ printf '\n[General]\nuseX11LegacyScreenshot=true\n' >> "$flameshot_config"
+fi
+
 # Standard per-user application launchers, using the existing power confirmation menu.
 mkdir -p "$HOME/.local/share/applications"
 for action in Reboot Shutdown Logout; do
